@@ -121,7 +121,7 @@ public class CompanyCreationRequest {
   }
 
   /**
-   * Display name of the company
+   * Display name of the company; trimmed, 1–255 characters without control characters
    * @return companyName
    */
   @javax.annotation.Nonnull
@@ -147,7 +147,7 @@ public class CompanyCreationRequest {
   }
 
   /**
-   * Legal registered name of the company
+   * Legal registered name of the company; trimmed, 1–255 characters without control characters
    * @return companyLegalName
    */
   @javax.annotation.Nonnull

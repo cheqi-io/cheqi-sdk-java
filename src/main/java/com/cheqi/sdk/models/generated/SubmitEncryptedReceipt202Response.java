@@ -20,6 +20,7 @@ import com.cheqi.sdk.models.generated.MatchState;
 import com.cheqi.sdk.models.generated.MatchStatusResponse;
 import com.cheqi.sdk.models.generated.MatchedRecipient;
 import com.cheqi.sdk.models.generated.ReceiptSubmissionResponse;
+import com.cheqi.sdk.models.generated.ReceiptSupplierParty;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;

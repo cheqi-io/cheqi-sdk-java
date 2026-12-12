@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.HashMap;
 import com.cheqi.sdk.models.generated.BuyerType;
 import com.cheqi.sdk.models.generated.MatchedRecipient;
+import com.cheqi.sdk.models.generated.ReceiptSupplierParty;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -36,6 +37,7 @@ import javax.validation.Valid;
  * RecipientResolutionResponse
  */
 @JsonPropertyOrder({
+  RecipientResolutionResponse.JSON_PROPERTY_SUPPLIER_PARTY,
   RecipientResolutionResponse.JSON_PROPERTY_ROUTE_FOUND,
   RecipientResolutionResponse.JSON_PROPERTY_DELIVERY_ROUTE_TYPE,
   RecipientResolutionResponse.JSON_PROPERTY_MATCH_ID,
@@ -47,6 +49,10 @@ import javax.validation.Valid;
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class RecipientResolutionResponse {
+  public static final String JSON_PROPERTY_SUPPLIER_PARTY = "supplierParty";
+  @javax.annotation.Nullable
+  private ReceiptSupplierParty supplierParty;
+
   public static final String JSON_PROPERTY_ROUTE_FOUND = "routeFound";
   @javax.annotation.Nullable
   private Boolean routeFound;
@@ -114,6 +120,32 @@ public class RecipientResolutionResponse {
 
   public RecipientResolutionResponse() { 
   }
+
+  public RecipientResolutionResponse supplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+    return this;
+  }
+
+  /**
+   * Get supplierParty
+   * @return supplierParty
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ReceiptSupplierParty getSupplierParty() {
+    return supplierParty;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+  }
+
 
   public RecipientResolutionResponse routeFound(@javax.annotation.Nullable Boolean routeFound) {
     this.routeFound = routeFound;
@@ -313,7 +345,8 @@ public class RecipientResolutionResponse {
       return false;
     }
     RecipientResolutionResponse recipientResolutionResponse = (RecipientResolutionResponse) o;
-    return Objects.equals(this.routeFound, recipientResolutionResponse.routeFound) &&
+    return Objects.equals(this.supplierParty, recipientResolutionResponse.supplierParty) &&
+        Objects.equals(this.routeFound, recipientResolutionResponse.routeFound) &&
         Objects.equals(this.deliveryRouteType, recipientResolutionResponse.deliveryRouteType) &&
         Objects.equals(this.matchId, recipientResolutionResponse.matchId) &&
         Objects.equals(this.recipients, recipientResolutionResponse.recipients) &&
@@ -324,13 +357,14 @@ public class RecipientResolutionResponse {
 
   @Override
   public int hashCode() {
-    return Objects.hash(routeFound, deliveryRouteType, matchId, recipients, expiresAt, buyerCountryCode, buyerType);
+    return Objects.hash(supplierParty, routeFound, deliveryRouteType, matchId, recipients, expiresAt, buyerCountryCode, buyerType);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class RecipientResolutionResponse {\n");
+    sb.append("    supplierParty: ").append(toIndentedString(supplierParty)).append("\n");
     sb.append("    routeFound: ").append(toIndentedString(routeFound)).append("\n");
     sb.append("    deliveryRouteType: ").append(toIndentedString(deliveryRouteType)).append("\n");
     sb.append("    matchId: ").append(toIndentedString(matchId)).append("\n");

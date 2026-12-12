@@ -9,6 +9,7 @@ import com.cheqi.sdk.http.exceptions.CheqiApiException;
 import com.cheqi.sdk.matching.MatchingService;
 import com.cheqi.sdk.models.generated.EncryptedCreditNoteEnvelope;
 import com.cheqi.sdk.models.generated.EncryptedReceiptPayload;
+import com.cheqi.sdk.receipt.MatchedDocument;
 import com.cheqi.sdk.models.generated.IdentificationDetails;
 import com.cheqi.sdk.models.generated.MatchedRecipient;
 import com.cheqi.sdk.models.generated.ReceiptSubmissionResponse;
@@ -63,6 +64,7 @@ public class CreditNoteService {
             String plaintextJson = creditNotePayload instanceof String
                     ? (String) creditNotePayload
                     : objectMapper.writeValueAsString(creditNotePayload);
+            plaintextJson = MatchedDocument.withSupplierParty(plaintextJson, resolution.getSupplierParty());
             List<EncryptedReceiptPayload> deliveries = new ArrayList<>();
             for (MatchedRecipient recipient : resolution.getRecipients()) {
                 deliveries.add(

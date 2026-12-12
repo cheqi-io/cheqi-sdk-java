@@ -13,6 +13,7 @@ import com.cheqi.sdk.models.generated.ClientReceiptDownloadRequest;
 import com.cheqi.sdk.models.generated.ClientReceiptDownloadResponse;
 import com.cheqi.sdk.models.generated.EncryptedReceiptEnvelope;
 import com.cheqi.sdk.models.generated.EncryptedReceiptPayload;
+import com.cheqi.sdk.models.generated.ReceiptSupplierParty;
 import com.cheqi.sdk.models.generated.IdentificationDetails;
 import com.cheqi.sdk.models.generated.MatchStatusResponse;
 import com.cheqi.sdk.http.exceptions.SubmissionInProgressException;
@@ -149,7 +150,7 @@ public class ReceiptService {
             validateDeviceRecipients(resolution);
             try {
                 return ReceiptResult.accepted(submitPayload(resolution.getMatchId(),
-                        resolution.getRecipients(), validatedPayloadJson, storeId, options));
+                        resolution.getRecipients(), resolution.getSupplierParty(), validatedPayloadJson, storeId, options));
             } catch (CheqiApiException exception) {
                 if (exception.getHttpStatusCode() == 410) return ReceiptResult.digitalExpired(resolution.getMatchId());
                 if (!isAmbiguousSubmission(exception)) throw exception;
@@ -210,7 +211,7 @@ public class ReceiptService {
                             || match.getRecipients() == null || match.getRecipients().isEmpty()) {
                         throw validationError("Match does not contain a digital owner-device route");
                     }
-                    return ReceiptResult.accepted(submitPayload(matchId, match.getRecipients(),
+                    return ReceiptResult.accepted(submitPayload(matchId, match.getRecipients(), match.getSupplierParty(),
                             validatedPayloadJson, storeId, options));
                 default:
                     throw validationError("Unknown match state");
@@ -252,10 +253,10 @@ public class ReceiptService {
     public ClientReceiptDownloadResponse uploadPreparedDownload(PreparedReceiptDownload download)
             throws CheqiSDKException { return uploadPreparedDownload(download, RequestOptions.defaults()); }
 
-    private ReceiptSubmissionResponse submitPayload(String matchId, List<MatchedRecipient> recipients,
+    private ReceiptSubmissionResponse submitPayload(String matchId, List<MatchedRecipient> recipients, ReceiptSupplierParty supplier,
                                                       String validatedPayloadJson, UUID storeId, RequestOptions options)
             throws Exception {
-        EncryptedReceiptEnvelope envelope = generateEnvelope(matchId, recipients, validatedPayloadJson, storeId);
+        EncryptedReceiptEnvelope envelope = generateEnvelope(matchId, recipients, supplier, validatedPayloadJson, storeId);
         ReceiptSubmissionResponse response = apiClient.submitEncryptedReceipt(envelope, options);
         if (response == null || response.getCheqiReceiptId() == null
                 || response.getCheqiReceiptId().trim().isEmpty() || !matchId.equals(response.getMatchId())) {
@@ -276,7 +277,7 @@ public class ReceiptService {
         if (resolveRoute(match) != RecipientResolutionResponse.DeliveryRouteTypeEnum.DIGITAL) {
             throw validationError("Match does not contain a digital owner-device route");
         }
-        return generateEnvelope(match.getMatchId(), match.getRecipients(), payloadValidator.requireValidJson(receiptPayload), storeId);
+        return generateEnvelope(match.getMatchId(), match.getRecipients(), match.getSupplierParty(), payloadValidator.requireValidJson(receiptPayload), storeId);
     }
 
     /** Encrypts locally using a retrieved, unsubmitted digital match. */
@@ -288,10 +289,10 @@ public class ReceiptService {
                 || match.getRoute() != MatchStatusResponse.RouteEnum.DIGITAL) {
             throw validationError("Match must be MATCHED with a digital owner-device route");
         }
-        return generateEnvelope(match.getMatchId(), match.getRecipients(), payloadValidator.requireValidJson(receiptPayload), storeId);
+        return generateEnvelope(match.getMatchId(), match.getRecipients(), match.getSupplierParty(), payloadValidator.requireValidJson(receiptPayload), storeId);
     }
 
-    private EncryptedReceiptEnvelope generateEnvelope(String matchId, List<MatchedRecipient> recipients,
+    private EncryptedReceiptEnvelope generateEnvelope(String matchId, List<MatchedRecipient> recipients, ReceiptSupplierParty supplier,
                                                        String validatedPayloadJson, UUID storeId)
             throws CheqiSDKException {
         validateMatchId(matchId);
@@ -301,7 +302,7 @@ public class ReceiptService {
         }
         try {
             return new EncryptedReceiptEnvelope().matchId(matchId).storeId(storeId)
-                    .deviceDeliveries(encryptForDevices(validatedPayloadJson, recipients));
+                    .deviceDeliveries(encryptForDevices(MatchedDocument.withSupplierParty(validatedPayloadJson, supplier), recipients));
         } catch (Exception exception) {
             throw new CheqiSDKException("Receipt encryption failed", exception);
         }

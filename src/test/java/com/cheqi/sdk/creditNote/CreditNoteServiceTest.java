@@ -35,6 +35,7 @@ class CreditNoteServiceTest {
                 .thenReturn(new RecipientResolutionResponse()
                         .routeFound(true)
                         .matchId("match-credit")
+                        .supplierParty(new com.cheqi.sdk.models.generated.ReceiptSupplierParty().companyLegalName("Test Seller"))
                         .recipients(List.of(recipient)));
         EncryptedReceiptPayload encrypted = new EncryptedReceiptPayload()
                 .deviceRecipientId("device-1")
@@ -59,6 +60,8 @@ class CreditNoteServiceTest {
         assertEquals("CHQ-PARENT", result.getParentCheqiReceiptId());
 
         assertEquals(List.of(recipient), encryptionService.recipients);
+        var document = com.cheqi.sdk.config.ObjectMapperConfig.getInstance().readTree(encryptionService.plaintexts.get(0));
+        assertEquals("Test Seller", document.path("supplierParty").path("companyLegalName").asText());
         assertTrue(encryptionService.plaintexts.get(0)
                 .contains("\"documentNumber\":\"CN-1\""));
 
