@@ -22,6 +22,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
@@ -33,7 +34,8 @@ import javax.validation.Valid;
 @JsonPropertyOrder({
   ClientReceiptDownloadRequest.JSON_PROPERTY_DOWNLOAD_ID,
   ClientReceiptDownloadRequest.JSON_PROPERTY_CIPHERTEXT,
-  ClientReceiptDownloadRequest.JSON_PROPERTY_TEMPLATE_HASH
+  ClientReceiptDownloadRequest.JSON_PROPERTY_TEMPLATE_HASH,
+  ClientReceiptDownloadRequest.JSON_PROPERTY_STORE_ID
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -49,6 +51,10 @@ public class ClientReceiptDownloadRequest {
   public static final String JSON_PROPERTY_TEMPLATE_HASH = "templateHash";
   @javax.annotation.Nullable
   private String templateHash;
+
+  public static final String JSON_PROPERTY_STORE_ID = "storeId";
+  @javax.annotation.Nullable
+  private UUID storeId;
 
   public ClientReceiptDownloadRequest() { 
   }
@@ -130,6 +136,32 @@ public class ClientReceiptDownloadRequest {
   }
 
 
+  public ClientReceiptDownloadRequest storeId(@javax.annotation.Nullable UUID storeId) {
+    this.storeId = storeId;
+    return this;
+  }
+
+  /**
+   * Issuing store owned by the selected company. Required for a selected-store permission.
+   * @return storeId
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_STORE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getStoreId() {
+    return storeId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_STORE_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStoreId(@javax.annotation.Nullable UUID storeId) {
+    this.storeId = storeId;
+  }
+
+
   /**
    * Return true if this ClientReceiptDownloadRequest object is equal to o.
    */
@@ -144,12 +176,13 @@ public class ClientReceiptDownloadRequest {
     ClientReceiptDownloadRequest clientReceiptDownloadRequest = (ClientReceiptDownloadRequest) o;
     return Objects.equals(this.downloadId, clientReceiptDownloadRequest.downloadId) &&
         Objects.equals(this.ciphertext, clientReceiptDownloadRequest.ciphertext) &&
-        Objects.equals(this.templateHash, clientReceiptDownloadRequest.templateHash);
+        Objects.equals(this.templateHash, clientReceiptDownloadRequest.templateHash) &&
+        Objects.equals(this.storeId, clientReceiptDownloadRequest.storeId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(downloadId, ciphertext, templateHash);
+    return Objects.hash(downloadId, ciphertext, templateHash, storeId);
   }
 
   @Override
@@ -159,6 +192,7 @@ public class ClientReceiptDownloadRequest {
     sb.append("    downloadId: ").append(toIndentedString(downloadId)).append("\n");
     sb.append("    ciphertext: ").append(toIndentedString(ciphertext)).append("\n");
     sb.append("    templateHash: ").append(toIndentedString(templateHash)).append("\n");
+    sb.append("    storeId: ").append(toIndentedString(storeId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

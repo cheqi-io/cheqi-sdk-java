@@ -35,6 +35,8 @@ public enum RoutingIdentifierType {
   
   EMAIL("EMAIL"),
   
+  RECEIPT_SHARING_GRANT("RECEIPT_SHARING_GRANT"),
+  
   CASH("CASH");
 
   private String value;

@@ -16,6 +16,7 @@ package com.cheqi.sdk.models.generated;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
+import com.cheqi.sdk.models.generated.QrFallback;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -34,7 +35,9 @@ import javax.validation.Valid;
   OAuthTokenExchangeResponse.JSON_PROPERTY_ACCESS_TOKEN,
   OAuthTokenExchangeResponse.JSON_PROPERTY_TOKEN_TYPE,
   OAuthTokenExchangeResponse.JSON_PROPERTY_EXPIRES_IN,
-  OAuthTokenExchangeResponse.JSON_PROPERTY_SCOPE
+  OAuthTokenExchangeResponse.JSON_PROPERTY_SCOPE,
+  OAuthTokenExchangeResponse.JSON_PROPERTY_STORE_CREATION,
+  OAuthTokenExchangeResponse.JSON_PROPERTY_QR_FALLBACK
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -95,6 +98,51 @@ public class OAuthTokenExchangeResponse {
   public static final String JSON_PROPERTY_SCOPE = "scope";
   @javax.annotation.Nullable
   private String scope;
+
+  /**
+   * Gets or Sets storeCreation
+   */
+  public enum StoreCreationEnum {
+    ALLOWED(String.valueOf("ALLOWED")),
+    
+    APPROVAL_REQUIRED(String.valueOf("APPROVAL_REQUIRED")),
+    
+    UNAVAILABLE(String.valueOf("UNAVAILABLE"));
+
+    private String value;
+
+    StoreCreationEnum(String value) {
+      this.value = value;
+    }
+
+    @JsonValue
+    public String getValue() {
+      return value;
+    }
+
+    @Override
+    public String toString() {
+      return String.valueOf(value);
+    }
+
+    @JsonCreator
+    public static StoreCreationEnum fromValue(String value) {
+      for (StoreCreationEnum b : StoreCreationEnum.values()) {
+        if (b.value.equals(value)) {
+          return b;
+        }
+      }
+      throw new IllegalArgumentException("Unexpected value '" + value + "'");
+    }
+  }
+
+  public static final String JSON_PROPERTY_STORE_CREATION = "store_creation";
+  @javax.annotation.Nullable
+  private StoreCreationEnum storeCreation;
+
+  public static final String JSON_PROPERTY_QR_FALLBACK = "qr_fallback";
+  @javax.annotation.Nullable
+  private QrFallback qrFallback;
 
   public OAuthTokenExchangeResponse() { 
   }
@@ -199,6 +247,57 @@ public class OAuthTokenExchangeResponse {
   }
 
 
+  public OAuthTokenExchangeResponse storeCreation(@javax.annotation.Nullable StoreCreationEnum storeCreation) {
+    this.storeCreation = storeCreation;
+    return this;
+  }
+
+  /**
+   * Get storeCreation
+   * @return storeCreation
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_STORE_CREATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public StoreCreationEnum getStoreCreation() {
+    return storeCreation;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_STORE_CREATION)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setStoreCreation(@javax.annotation.Nullable StoreCreationEnum storeCreation) {
+    this.storeCreation = storeCreation;
+  }
+
+
+  public OAuthTokenExchangeResponse qrFallback(@javax.annotation.Nullable QrFallback qrFallback) {
+    this.qrFallback = qrFallback;
+    return this;
+  }
+
+  /**
+   * Get qrFallback
+   * @return qrFallback
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_QR_FALLBACK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public QrFallback getQrFallback() {
+    return qrFallback;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_QR_FALLBACK)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setQrFallback(@javax.annotation.Nullable QrFallback qrFallback) {
+    this.qrFallback = qrFallback;
+  }
+
+
   /**
    * Return true if this OAuthTokenExchangeResponse object is equal to o.
    */
@@ -214,12 +313,14 @@ public class OAuthTokenExchangeResponse {
     return Objects.equals(this.accessToken, oauthTokenExchangeResponse.accessToken) &&
         Objects.equals(this.tokenType, oauthTokenExchangeResponse.tokenType) &&
         Objects.equals(this.expiresIn, oauthTokenExchangeResponse.expiresIn) &&
-        Objects.equals(this.scope, oauthTokenExchangeResponse.scope);
+        Objects.equals(this.scope, oauthTokenExchangeResponse.scope) &&
+        Objects.equals(this.storeCreation, oauthTokenExchangeResponse.storeCreation) &&
+        Objects.equals(this.qrFallback, oauthTokenExchangeResponse.qrFallback);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(accessToken, tokenType, expiresIn, scope);
+    return Objects.hash(accessToken, tokenType, expiresIn, scope, storeCreation, qrFallback);
   }
 
   @Override
@@ -230,6 +331,8 @@ public class OAuthTokenExchangeResponse {
     sb.append("    tokenType: ").append(toIndentedString(tokenType)).append("\n");
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
     sb.append("    scope: ").append(toIndentedString(scope)).append("\n");
+    sb.append("    storeCreation: ").append(toIndentedString(storeCreation)).append("\n");
+    sb.append("    qrFallback: ").append(toIndentedString(qrFallback)).append("\n");
     sb.append("}");
     return sb.toString();
   }

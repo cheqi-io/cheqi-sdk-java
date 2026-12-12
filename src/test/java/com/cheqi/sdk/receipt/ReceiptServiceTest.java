@@ -53,6 +53,40 @@ class ReceiptServiceTest {
     }
 
     @Test
+    void matchedReceiptContainsResolvedSupplierAfterDecryption() throws Exception {
+        var keys = java.security.KeyPairGenerator.getInstance("RSA");
+        keys.initialize(2048);
+        var pair = keys.generateKeyPair();
+        var base64 = java.util.Base64.getEncoder();
+        var recipient = new MatchedRecipient().id("direct-1").optional(true)
+                .publicKey(base64.encodeToString(pair.getPublic().getEncoded()));
+        var seller = new com.cheqi.sdk.models.generated.ReceiptSupplierParty()
+                .companyLegalName("Sandbox Seller B.V.")
+                .address(new com.cheqi.sdk.models.generated.SupplierAddress().countryIsoCode("NL"));
+        var resolved = new RecipientResolutionResponse().routeFound(true).matchId("digital-test")
+                .recipients(List.of(recipient)).supplierParty(seller);
+        when(apiClient.matchCustomer(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(resolved);
+        when(apiClient.submitEncryptedReceipt(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(new ReceiptSubmissionResponse().matchId("digital-test").cheqiReceiptId("CHQ-TEST"));
+
+        var issuer = new ReceiptService(apiClient, new EncryptionService(), matchingService);
+        var original = receipt();
+        assertTrue(issuer.issueReceipt(new IdentificationDetails().recipientEmail("sandbox@example.com"), original).isAccepted());
+        var envelope = ArgumentCaptor.forClass(EncryptedReceiptEnvelope.class);
+        verify(apiClient).submitEncryptedReceipt(envelope.capture(), org.mockito.ArgumentMatchers.any());
+        var encrypted = envelope.getValue().getDeviceDeliveries().get(0);
+        var aes = new com.cheqi.sdk.decryption.RSAKeyDecryptor().decryptKey(
+                encrypted.getEncryptedAesKey(), base64.encodeToString(pair.getPrivate().getEncoded()));
+        var plaintext = new com.cheqi.sdk.decryption.AESDecryptor().decrypt(encrypted.getEncryptedContent(), aes);
+        var mapper = ObjectMapperConfig.getInstance();
+        var document = mapper.readTree(plaintext);
+        assertEquals(mapper.valueToTree(seller), document.get("supplierParty"));
+        assertEquals(original.getDocumentNumber(), document.path("documentNumber").asText());
+        org.junit.jupiter.api.Assertions.assertNull(original.getSupplierParty());
+    }
+
+    @Test
     void validateAcceptsValidPayloadWithoutIssuingOrChangingIt() throws Exception {
         ReceiptPayload payload = receipt();
         String before = ObjectMapperConfig.getInstance().writeValueAsString(payload);
@@ -409,6 +443,7 @@ class ReceiptServiceTest {
                 .thenReturn(new com.cheqi.sdk.models.generated.MatchStatusResponse().matchId("match-123")
                         .state(com.cheqi.sdk.models.generated.MatchState.MATCHED)
                         .route(com.cheqi.sdk.models.generated.MatchStatusResponse.RouteEnum.DIGITAL)
+                        .supplierParty(new com.cheqi.sdk.models.generated.ReceiptSupplierParty().companyName("Recovered seller"))
                         .recipients(List.of(recipient)));
         encryptionService.deliveries = List.of(encrypted("original-device", "regenerated-ciphertext"));
         var submitted = new ReceiptSubmissionResponse().matchId("match-123").cheqiReceiptId("CHQ-recovered");
@@ -422,6 +457,8 @@ class ReceiptServiceTest {
         verify(apiClient).submitEncryptedReceipt(captor.capture(), org.mockito.ArgumentMatchers.eq(com.cheqi.sdk.http.RequestOptions.withAccessToken("rotated-token")));
         assertEquals(storeId, captor.getValue().getStoreId());
         assertEquals("match-123", captor.getValue().getMatchId());
+        assertEquals("Recovered seller", ObjectMapperConfig.getInstance().readTree(encryptionService.plaintexts.get(0))
+                .at("/supplierParty/companyName").asText());
         assertEquals("regenerated-ciphertext", captor.getValue().getDeviceDeliveries().get(0).getEncryptedContent());
         assertTrue(!encryptionService.plaintexts.get(0).contains("identificationDetails"));
         verify(apiClient, never()).matchCustomer(org.mockito.ArgumentMatchers.any(IdentificationDetails.class),

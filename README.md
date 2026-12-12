@@ -2,7 +2,7 @@
 
 Java SDK for resolving receipt recipients and issuing end-to-end encrypted Cheqi receipts and credit notes. It also provides client-encrypted receipt downloads, receipt-envelope decryption, integrity helpers, and store management.
 
-The SDK preserves Cheqi's zero-knowledge boundary: receipt contents are supplied by the issuer, encrypted locally for each owner device, and submitted to Cheqi as ciphertext. The SDK does not calculate, enrich, or plaintext-assemble receipt values.
+The SDK preserves Cheqi's zero-knowledge boundary: receipt contents are supplied by the issuer, encrypted locally for each matched recipient, and submitted to Cheqi as ciphertext. The SDK does not calculate, enrich, or plaintext-assemble receipt values.
 
 ## Requirements
 
@@ -98,11 +98,13 @@ store, request a new one before it expires, and pass the current token with `Req
 
 ## Receipt Issuance
 
+For digital receipts and credit notes, the SDK embeds the seller returned by Cheqi in `supplierParty` before encrypting each wallet or Direct copy. The matched seller replaces any seller supplied by the caller. When rebuilding a receipt from a recovered match, the SDK uses that match’s seller. Download fallback needs no seller lookup.
+
 `ReceiptService.issueReceipt(...)` performs the current receipt flow:
 
 1. Serialize the definitive `ReceiptPayload` once and validate it locally with the bundled Rust validator.
 2. Resolve a delivery route from the supplied `IdentificationDetails`.
-3. Encrypt those exact validated JSON bytes independently for every matched owner device.
+3. Encrypt the validated payload with the matched seller independently for every matched recipient.
 4. Submit an `EncryptedReceiptEnvelope` containing only ciphertext.
 5. Return a `ReceiptResult` describing the accepted receipt or the required fallback action.
 
@@ -211,7 +213,7 @@ ReceiptResult result = sdk.getReceiptService()
 
 ### Supplying definitive receipt values
 
-`ReceiptPayload` is the issuer's definitive generation input. The SDK preserves it unchanged and does not calculate totals, taxes, payment details, or jurisdictional values.
+`ReceiptPayload` is the issuer's definitive generation input. The SDK leaves the caller’s object unchanged and does not calculate totals, taxes, payment details, or jurisdictional values.
 
 - Supply `taxesApplied` explicitly.
 - Ensure totals and line values are internally consistent before calling the SDK.
@@ -226,7 +228,7 @@ The JAR bundles the Rust WASM validator and its SHA-256/provenance manifest. Chi
 
 Required fields and field limits are defined by the backend contract and carried into the generated models as Bean Validation annotations such as `@NotNull`, `@Size` and `@Pattern`. Update them through `make fetch-spec` and `make generate`. Annotations describe individual fields; the automatic payload validator also checks conditional requirements and whether amounts agree. Some nested fields remain optional in the shared models to support older received receipts, but are required when issuing a new receipt as described above.
 
-Validation runs automatically for issuance, recovery, download issuance and local envelope generation, before the corresponding matching/encryption/submission. The SDK serializes BigDecimal amounts as exact decimal strings, preserving their values and scale. The exact validated JSON is used for encryption and fallback even if the caller subsequently mutates the payload.
+Validation runs automatically for issuance, recovery, download issuance and local envelope generation, before the corresponding matching/encryption/submission. The SDK serializes BigDecimal amounts as exact decimal strings, preserving their values and scale. Both digital copies and fallback use the validated snapshot even if the caller subsequently mutates the payload.
 
 ```java
 try {
@@ -297,7 +299,7 @@ ReceiptPayload receiptPayload = ReceiptPayload.builder()
 
 The backend selects one of three routes:
 
-- `DIGITAL`: the SDK encrypts the payload for every matched owner device and submits it immediately.
+- `DIGITAL`: the SDK encrypts the payload for every matched recipient and submits it immediately.
 - `DOWNLOAD_FALLBACK`: the SDK creates a client-encrypted download when enough local payment context is available, or asks the caller for a final `ReceiptEnvelope`.
 - `EMAIL_FALLBACK`: the SDK returns `isEmailReceiptRequired()`. Email delivery is not performed automatically by `issueReceipt`.
 

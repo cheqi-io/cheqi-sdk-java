@@ -34,6 +34,7 @@ import javax.validation.Valid;
  * MatchedRecipient
  */
 @JsonPropertyOrder({
+  MatchedRecipient.JSON_PROPERTY_OPTIONAL,
   MatchedRecipient.JSON_PROPERTY_ID,
   MatchedRecipient.JSON_PROPERTY_PUBLIC_KEY,
   MatchedRecipient.JSON_PROPERTY_KEY_ALGORITHM,
@@ -42,6 +43,10 @@ import javax.validation.Valid;
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class MatchedRecipient {
+  public static final String JSON_PROPERTY_OPTIONAL = "optional";
+  @javax.annotation.Nullable
+  private Boolean optional;
+
   public static final String JSON_PROPERTY_ID = "id";
   @javax.annotation.Nullable
   private String id;
@@ -60,6 +65,31 @@ public class MatchedRecipient {
 
   public MatchedRecipient() { 
   }
+
+  public MatchedRecipient optional(@javax.annotation.Nullable Boolean optional) {
+    this.optional = optional;
+    return this;
+  }
+
+  /**
+   * True when the issuer may omit this encrypted copy. Every matched device still requires a copy.
+   * @return optional
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_OPTIONAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getOptional() {
+    return optional;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_OPTIONAL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setOptional(@javax.annotation.Nullable Boolean optional) {
+    this.optional = optional;
+  }
+
 
   public MatchedRecipient id(@javax.annotation.Nullable String id) {
     this.id = id;
@@ -182,7 +212,8 @@ public class MatchedRecipient {
       return false;
     }
     MatchedRecipient matchedRecipient = (MatchedRecipient) o;
-    return Objects.equals(this.id, matchedRecipient.id) &&
+    return Objects.equals(this.optional, matchedRecipient.optional) &&
+        Objects.equals(this.id, matchedRecipient.id) &&
         Objects.equals(this.publicKey, matchedRecipient.publicKey) &&
         Objects.equals(this.keyAlgorithm, matchedRecipient.keyAlgorithm) &&
         Objects.equals(this.acceptedFormats, matchedRecipient.acceptedFormats);
@@ -190,13 +221,14 @@ public class MatchedRecipient {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, publicKey, keyAlgorithm, acceptedFormats);
+    return Objects.hash(optional, id, publicKey, keyAlgorithm, acceptedFormats);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class MatchedRecipient {\n");
+    sb.append("    optional: ").append(toIndentedString(optional)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
     sb.append("    keyAlgorithm: ").append(toIndentedString(keyAlgorithm)).append("\n");

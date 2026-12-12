@@ -203,7 +203,7 @@ public class ClientCredentialsTokenRequest {
   }
 
   /**
-   * Explicit Company Grant to use
+   * Company permission for a company-bound token. Applications enabled for POS authentication by Cheqi may omit this field for a shared token with any subset of receipt:issue, company:read, store:read and store:manage.
    * @return grantId
    */
   @javax.annotation.Nullable

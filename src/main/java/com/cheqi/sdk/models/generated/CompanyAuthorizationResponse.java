@@ -25,6 +25,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
@@ -34,7 +35,12 @@ import javax.validation.Valid;
  * CompanyAuthorizationResponse
  */
 @JsonPropertyOrder({
-  CompanyAuthorizationResponse.JSON_PROPERTY_GRANTS
+  CompanyAuthorizationResponse.JSON_PROPERTY_GRANTS,
+  CompanyAuthorizationResponse.JSON_PROPERTY_ACCESS_TOKEN,
+  CompanyAuthorizationResponse.JSON_PROPERTY_TOKEN_TYPE,
+  CompanyAuthorizationResponse.JSON_PROPERTY_EXPIRES_IN,
+  CompanyAuthorizationResponse.JSON_PROPERTY_REFRESH_TOKEN,
+  CompanyAuthorizationResponse.JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -42,6 +48,26 @@ public class CompanyAuthorizationResponse {
   public static final String JSON_PROPERTY_GRANTS = "grants";
   @javax.annotation.Nullable
   private List<@Valid CompanyGrantMetadataResponse> grants = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ACCESS_TOKEN = "access_token";
+  @javax.annotation.Nullable
+  private String accessToken;
+
+  public static final String JSON_PROPERTY_TOKEN_TYPE = "token_type";
+  @javax.annotation.Nullable
+  private String tokenType;
+
+  public static final String JSON_PROPERTY_EXPIRES_IN = "expires_in";
+  @javax.annotation.Nullable
+  private Long expiresIn;
+
+  public static final String JSON_PROPERTY_REFRESH_TOKEN = "refresh_token";
+  @javax.annotation.Nullable
+  private String refreshToken;
+
+  public static final String JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID = "receipt_sharing_grant_id";
+  @javax.annotation.Nullable
+  private UUID receiptSharingGrantId;
 
   public CompanyAuthorizationResponse() { 
   }
@@ -80,6 +106,132 @@ public class CompanyAuthorizationResponse {
   }
 
 
+  public CompanyAuthorizationResponse accessToken(@javax.annotation.Nullable String accessToken) {
+    this.accessToken = accessToken;
+    return this;
+  }
+
+  /**
+   * Delegated access token for an approved personal receipt grant.
+   * @return accessToken
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_ACCESS_TOKEN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getAccessToken() {
+    return accessToken;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_ACCESS_TOKEN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAccessToken(@javax.annotation.Nullable String accessToken) {
+    this.accessToken = accessToken;
+  }
+
+
+  public CompanyAuthorizationResponse tokenType(@javax.annotation.Nullable String tokenType) {
+    this.tokenType = tokenType;
+    return this;
+  }
+
+  /**
+   * Get tokenType
+   * @return tokenType
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_TOKEN_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getTokenType() {
+    return tokenType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_TOKEN_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setTokenType(@javax.annotation.Nullable String tokenType) {
+    this.tokenType = tokenType;
+  }
+
+
+  public CompanyAuthorizationResponse expiresIn(@javax.annotation.Nullable Long expiresIn) {
+    this.expiresIn = expiresIn;
+    return this;
+  }
+
+  /**
+   * Get expiresIn
+   * @return expiresIn
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Long getExpiresIn() {
+    return expiresIn;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_EXPIRES_IN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setExpiresIn(@javax.annotation.Nullable Long expiresIn) {
+    this.expiresIn = expiresIn;
+  }
+
+
+  public CompanyAuthorizationResponse refreshToken(@javax.annotation.Nullable String refreshToken) {
+    this.refreshToken = refreshToken;
+    return this;
+  }
+
+  /**
+   * Get refreshToken
+   * @return refreshToken
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getRefreshToken() {
+    return refreshToken;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_REFRESH_TOKEN)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setRefreshToken(@javax.annotation.Nullable String refreshToken) {
+    this.refreshToken = refreshToken;
+  }
+
+
+  public CompanyAuthorizationResponse receiptSharingGrantId(@javax.annotation.Nullable UUID receiptSharingGrantId) {
+    this.receiptSharingGrantId = receiptSharingGrantId;
+    return this;
+  }
+
+  /**
+   * Get receiptSharingGrantId
+   * @return receiptSharingGrantId
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getReceiptSharingGrantId() {
+    return receiptSharingGrantId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setReceiptSharingGrantId(@javax.annotation.Nullable UUID receiptSharingGrantId) {
+    this.receiptSharingGrantId = receiptSharingGrantId;
+  }
+
+
   /**
    * Return true if this CompanyAuthorizationResponse object is equal to o.
    */
@@ -92,12 +244,17 @@ public class CompanyAuthorizationResponse {
       return false;
     }
     CompanyAuthorizationResponse companyAuthorizationResponse = (CompanyAuthorizationResponse) o;
-    return Objects.equals(this.grants, companyAuthorizationResponse.grants);
+    return Objects.equals(this.grants, companyAuthorizationResponse.grants) &&
+        Objects.equals(this.accessToken, companyAuthorizationResponse.accessToken) &&
+        Objects.equals(this.tokenType, companyAuthorizationResponse.tokenType) &&
+        Objects.equals(this.expiresIn, companyAuthorizationResponse.expiresIn) &&
+        Objects.equals(this.refreshToken, companyAuthorizationResponse.refreshToken) &&
+        Objects.equals(this.receiptSharingGrantId, companyAuthorizationResponse.receiptSharingGrantId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(grants);
+    return Objects.hash(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId);
   }
 
   @Override
@@ -105,6 +262,11 @@ public class CompanyAuthorizationResponse {
     StringBuilder sb = new StringBuilder();
     sb.append("class CompanyAuthorizationResponse {\n");
     sb.append("    grants: ").append(toIndentedString(grants)).append("\n");
+    sb.append("    accessToken: ").append(toIndentedString(accessToken)).append("\n");
+    sb.append("    tokenType: ").append(toIndentedString(tokenType)).append("\n");
+    sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
+    sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
+    sb.append("    receiptSharingGrantId: ").append(toIndentedString(receiptSharingGrantId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

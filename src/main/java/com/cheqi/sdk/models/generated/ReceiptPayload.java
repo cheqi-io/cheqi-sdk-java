@@ -24,6 +24,7 @@ import com.cheqi.sdk.models.generated.JurisdictionalData;
 import com.cheqi.sdk.models.generated.PaymentDetails;
 import com.cheqi.sdk.models.generated.Period;
 import com.cheqi.sdk.models.generated.Product;
+import com.cheqi.sdk.models.generated.ReceiptSupplierParty;
 import com.cheqi.sdk.models.generated.Tax;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -41,9 +42,10 @@ import javax.validation.Valid;
 
 
 /**
- * Definitive merchant-supplied receipt values encrypted independently for each matched owner device. Cheqi never receives this object in plaintext. All monetary, tax, fiscalization, signature, sequence, and QR values must be provided by the issuer. Every new payload must satisfy the shared issuer validator, regardless of receiver formats; no financial values are inferred or repaired.
+ * Definitive merchant-supplied receipt values encrypted independently for each recipient or for a download. Cheqi never receives this object in plaintext. All monetary, tax, fiscalization, signature, sequence, and QR values must be provided by the issuer. Every new payload must satisfy the shared issuer validator, regardless of receiver formats; no financial values are inferred or repaired.
  */
 @JsonPropertyOrder({
+  ReceiptPayload.JSON_PROPERTY_SUPPLIER_PARTY,
   ReceiptPayload.JSON_PROPERTY_DOCUMENT_NUMBER,
   ReceiptPayload.JSON_PROPERTY_IDENTIFIERS,
   ReceiptPayload.JSON_PROPERTY_ISSUE_DATE,
@@ -69,6 +71,10 @@ import javax.validation.Valid;
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class ReceiptPayload {
+  public static final String JSON_PROPERTY_SUPPLIER_PARTY = "supplierParty";
+  @javax.annotation.Nullable
+  private ReceiptSupplierParty supplierParty;
+
   public static final String JSON_PROPERTY_DOCUMENT_NUMBER = "documentNumber";
   @javax.annotation.Nonnull
   private String documentNumber;
@@ -155,6 +161,32 @@ public class ReceiptPayload {
 
   public ReceiptPayload() { 
   }
+
+  public ReceiptPayload supplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+    return this;
+  }
+
+  /**
+   * Get supplierParty
+   * @return supplierParty
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ReceiptSupplierParty getSupplierParty() {
+    return supplierParty;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+  }
+
 
   public ReceiptPayload documentNumber(@javax.annotation.Nonnull String documentNumber) {
     this.documentNumber = documentNumber;
@@ -770,7 +802,8 @@ public class ReceiptPayload {
       return false;
     }
     ReceiptPayload receiptPayload = (ReceiptPayload) o;
-    return Objects.equals(this.documentNumber, receiptPayload.documentNumber) &&
+    return Objects.equals(this.supplierParty, receiptPayload.supplierParty) &&
+        Objects.equals(this.documentNumber, receiptPayload.documentNumber) &&
         Objects.equals(this.identifiers, receiptPayload.identifiers) &&
         Objects.equals(this.issueDate, receiptPayload.issueDate) &&
         Objects.equals(this.currency, receiptPayload.currency) &&
@@ -795,13 +828,14 @@ public class ReceiptPayload {
 
   @Override
   public int hashCode() {
-    return Objects.hash(documentNumber, identifiers, issueDate, currency, receiptSubtotal, totalBeforeTax, totalTaxAmount, totalAmount, totalDiscountAmount, totalChargeAmount, taxesApplied, products, discounts, charges, taxes, transactionDate, purchaseDate, period, barcodes, paymentDetails, jurisdictionalData);
+    return Objects.hash(supplierParty, documentNumber, identifiers, issueDate, currency, receiptSubtotal, totalBeforeTax, totalTaxAmount, totalAmount, totalDiscountAmount, totalChargeAmount, taxesApplied, products, discounts, charges, taxes, transactionDate, purchaseDate, period, barcodes, paymentDetails, jurisdictionalData);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ReceiptPayload {\n");
+    sb.append("    supplierParty: ").append(toIndentedString(supplierParty)).append("\n");
     sb.append("    documentNumber: ").append(toIndentedString(documentNumber)).append("\n");
     sb.append("    identifiers: ").append(toIndentedString(identifiers)).append("\n");
     sb.append("    issueDate: ").append(toIndentedString(issueDate)).append("\n");

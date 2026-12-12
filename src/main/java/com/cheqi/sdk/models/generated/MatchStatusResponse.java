@@ -19,6 +19,7 @@ import java.util.HashMap;
 import com.cheqi.sdk.models.generated.MatchState;
 import com.cheqi.sdk.models.generated.MatchedRecipient;
 import com.cheqi.sdk.models.generated.ReceiptSubmissionResponse;
+import com.cheqi.sdk.models.generated.ReceiptSupplierParty;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -43,7 +44,8 @@ import javax.validation.Valid;
   MatchStatusResponse.JSON_PROPERTY_EXPIRES_AT,
   MatchStatusResponse.JSON_PROPERTY_RECIPIENTS,
   MatchStatusResponse.JSON_PROPERTY_SUBMISSION,
-  MatchStatusResponse.JSON_PROPERTY_RETRY_AFTER_SECONDS
+  MatchStatusResponse.JSON_PROPERTY_RETRY_AFTER_SECONDS,
+  MatchStatusResponse.JSON_PROPERTY_SUPPLIER_PARTY
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -112,6 +114,10 @@ public class MatchStatusResponse implements SubmitEncryptedReceipt202Response {
   public static final String JSON_PROPERTY_RETRY_AFTER_SECONDS = "retryAfterSeconds";
   @javax.annotation.Nullable
   private Integer retryAfterSeconds;
+
+  public static final String JSON_PROPERTY_SUPPLIER_PARTY = "supplierParty";
+  @javax.annotation.Nullable
+  private ReceiptSupplierParty supplierParty;
 
   public MatchStatusResponse() { 
   }
@@ -303,6 +309,32 @@ public class MatchStatusResponse implements SubmitEncryptedReceipt202Response {
   }
 
 
+  public MatchStatusResponse supplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+    return this;
+  }
+
+  /**
+   * Get supplierParty
+   * @return supplierParty
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public ReceiptSupplierParty getSupplierParty() {
+    return supplierParty;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+    this.supplierParty = supplierParty;
+  }
+
+
   /**
    * Return true if this MatchStatusResponse object is equal to o.
    */
@@ -321,12 +353,13 @@ public class MatchStatusResponse implements SubmitEncryptedReceipt202Response {
         Objects.equals(this.expiresAt, matchStatusResponse.expiresAt) &&
         Objects.equals(this.recipients, matchStatusResponse.recipients) &&
         Objects.equals(this.submission, matchStatusResponse.submission) &&
-        Objects.equals(this.retryAfterSeconds, matchStatusResponse.retryAfterSeconds);
+        Objects.equals(this.retryAfterSeconds, matchStatusResponse.retryAfterSeconds) &&
+        Objects.equals(this.supplierParty, matchStatusResponse.supplierParty);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(state, matchId, route, expiresAt, recipients, submission, retryAfterSeconds);
+    return Objects.hash(state, matchId, route, expiresAt, recipients, submission, retryAfterSeconds, supplierParty);
   }
 
   @Override
@@ -340,6 +373,7 @@ public class MatchStatusResponse implements SubmitEncryptedReceipt202Response {
     sb.append("    recipients: ").append(toIndentedString(recipients)).append("\n");
     sb.append("    submission: ").append(toIndentedString(submission)).append("\n");
     sb.append("    retryAfterSeconds: ").append(toIndentedString(retryAfterSeconds)).append("\n");
+    sb.append("    supplierParty: ").append(toIndentedString(supplierParty)).append("\n");
     sb.append("}");
     return sb.toString();
   }

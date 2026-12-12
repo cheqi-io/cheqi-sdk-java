@@ -35,16 +35,20 @@ import javax.validation.Valid;
  */
 @JsonPropertyOrder({
   WebhookReceiptEnvelope.JSON_PROPERTY_COMPANY_ID,
+  WebhookReceiptEnvelope.JSON_PROPERTY_SUPPLIER_PARTY_ID,
+  WebhookReceiptEnvelope.JSON_PROPERTY_SUPPLIER_PARTY_NAME,
   WebhookReceiptEnvelope.JSON_PROPERTY_USER_ID,
   WebhookReceiptEnvelope.JSON_PROPERTY_DELIVERY_PURPOSE,
   WebhookReceiptEnvelope.JSON_PROPERTY_EXPENSE_SUBMISSION_ID,
   WebhookReceiptEnvelope.JSON_PROPERTY_SUBMITTED_BY_USER_ID,
   WebhookReceiptEnvelope.JSON_PROPERTY_CHEQI_RECEIPT_ID,
+  WebhookReceiptEnvelope.JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID,
   WebhookReceiptEnvelope.JSON_PROPERTY_ROUTING_IDENTIFIER,
   WebhookReceiptEnvelope.JSON_PROPERTY_ENCRYPTED_ENVELOPE,
   WebhookReceiptEnvelope.JSON_PROPERTY_ENCRYPTED_ENVELOPE_KEY,
   WebhookReceiptEnvelope.JSON_PROPERTY_PUBLIC_KEY,
   WebhookReceiptEnvelope.JSON_PROPERTY_RECIPIENT_KEY_ALGORITHM,
+  WebhookReceiptEnvelope.JSON_PROPERTY_CONTENT_TYPE,
   WebhookReceiptEnvelope.JSON_PROPERTY_ENVELOPE_VERSION,
   WebhookReceiptEnvelope.JSON_PROPERTY_RECEIPT_GENERATOR_VERSION,
   WebhookReceiptEnvelope.JSON_PROPERTY_FINAL_HASH,
@@ -57,6 +61,14 @@ public class WebhookReceiptEnvelope {
   public static final String JSON_PROPERTY_COMPANY_ID = "companyId";
   @javax.annotation.Nullable
   private UUID companyId;
+
+  public static final String JSON_PROPERTY_SUPPLIER_PARTY_ID = "supplierPartyId";
+  @javax.annotation.Nullable
+  private UUID supplierPartyId;
+
+  public static final String JSON_PROPERTY_SUPPLIER_PARTY_NAME = "supplierPartyName";
+  @javax.annotation.Nullable
+  private String supplierPartyName;
 
   public static final String JSON_PROPERTY_USER_ID = "userId";
   @javax.annotation.Nullable
@@ -111,6 +123,10 @@ public class WebhookReceiptEnvelope {
   @javax.annotation.Nullable
   private String cheqiReceiptId;
 
+  public static final String JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID = "parentCheqiReceiptId";
+  @javax.annotation.Nullable
+  private String parentCheqiReceiptId;
+
   public static final String JSON_PROPERTY_ROUTING_IDENTIFIER = "routingIdentifier";
   @javax.annotation.Nullable
   private RoutingIdentifier routingIdentifier;
@@ -130,6 +146,10 @@ public class WebhookReceiptEnvelope {
   public static final String JSON_PROPERTY_RECIPIENT_KEY_ALGORITHM = "recipientKeyAlgorithm";
   @javax.annotation.Nullable
   private String recipientKeyAlgorithm;
+
+  public static final String JSON_PROPERTY_CONTENT_TYPE = "contentType";
+  @javax.annotation.Nullable
+  private String contentType;
 
   public static final String JSON_PROPERTY_ENVELOPE_VERSION = "envelopeVersion";
   @javax.annotation.Nullable
@@ -177,6 +197,57 @@ public class WebhookReceiptEnvelope {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setCompanyId(@javax.annotation.Nullable UUID companyId) {
     this.companyId = companyId;
+  }
+
+
+  public WebhookReceiptEnvelope supplierPartyId(@javax.annotation.Nullable UUID supplierPartyId) {
+    this.supplierPartyId = supplierPartyId;
+    return this;
+  }
+
+  /**
+   * Cheqi identifier of the issuing company for a directly shared document.
+   * @return supplierPartyId
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getSupplierPartyId() {
+    return supplierPartyId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierPartyId(@javax.annotation.Nullable UUID supplierPartyId) {
+    this.supplierPartyId = supplierPartyId;
+  }
+
+
+  public WebhookReceiptEnvelope supplierPartyName(@javax.annotation.Nullable String supplierPartyName) {
+    this.supplierPartyName = supplierPartyName;
+    return this;
+  }
+
+  /**
+   * Issuing company name at direct delivery.
+   * @return supplierPartyName
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getSupplierPartyName() {
+    return supplierPartyName;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_SUPPLIER_PARTY_NAME)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupplierPartyName(@javax.annotation.Nullable String supplierPartyName) {
+    this.supplierPartyName = supplierPartyName;
   }
 
 
@@ -308,6 +379,31 @@ public class WebhookReceiptEnvelope {
   }
 
 
+  public WebhookReceiptEnvelope parentCheqiReceiptId(@javax.annotation.Nullable String parentCheqiReceiptId) {
+    this.parentCheqiReceiptId = parentCheqiReceiptId;
+    return this;
+  }
+
+  /**
+   * Get parentCheqiReceiptId
+   * @return parentCheqiReceiptId
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getParentCheqiReceiptId() {
+    return parentCheqiReceiptId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setParentCheqiReceiptId(@javax.annotation.Nullable String parentCheqiReceiptId) {
+    this.parentCheqiReceiptId = parentCheqiReceiptId;
+  }
+
+
   public WebhookReceiptEnvelope routingIdentifier(@javax.annotation.Nullable RoutingIdentifier routingIdentifier) {
     this.routingIdentifier = routingIdentifier;
     return this;
@@ -431,6 +527,31 @@ public class WebhookReceiptEnvelope {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setRecipientKeyAlgorithm(@javax.annotation.Nullable String recipientKeyAlgorithm) {
     this.recipientKeyAlgorithm = recipientKeyAlgorithm;
+  }
+
+
+  public WebhookReceiptEnvelope contentType(@javax.annotation.Nullable String contentType) {
+    this.contentType = contentType;
+    return this;
+  }
+
+  /**
+   * For direct sharing, receipt-payload identifies merchant ReceiptPayload JSON and credit-note-payload identifies CreditNotePayload JSON.
+   * @return contentType
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getContentType() {
+    return contentType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContentType(@javax.annotation.Nullable String contentType) {
+    this.contentType = contentType;
   }
 
 
@@ -573,16 +694,20 @@ public class WebhookReceiptEnvelope {
     }
     WebhookReceiptEnvelope webhookReceiptEnvelope = (WebhookReceiptEnvelope) o;
     return Objects.equals(this.companyId, webhookReceiptEnvelope.companyId) &&
+        Objects.equals(this.supplierPartyId, webhookReceiptEnvelope.supplierPartyId) &&
+        Objects.equals(this.supplierPartyName, webhookReceiptEnvelope.supplierPartyName) &&
         Objects.equals(this.userId, webhookReceiptEnvelope.userId) &&
         Objects.equals(this.deliveryPurpose, webhookReceiptEnvelope.deliveryPurpose) &&
         Objects.equals(this.expenseSubmissionId, webhookReceiptEnvelope.expenseSubmissionId) &&
         Objects.equals(this.submittedByUserId, webhookReceiptEnvelope.submittedByUserId) &&
         Objects.equals(this.cheqiReceiptId, webhookReceiptEnvelope.cheqiReceiptId) &&
+        Objects.equals(this.parentCheqiReceiptId, webhookReceiptEnvelope.parentCheqiReceiptId) &&
         Objects.equals(this.routingIdentifier, webhookReceiptEnvelope.routingIdentifier) &&
         Objects.equals(this.encryptedEnvelope, webhookReceiptEnvelope.encryptedEnvelope) &&
         Objects.equals(this.encryptedEnvelopeKey, webhookReceiptEnvelope.encryptedEnvelopeKey) &&
         Objects.equals(this.publicKey, webhookReceiptEnvelope.publicKey) &&
         Objects.equals(this.recipientKeyAlgorithm, webhookReceiptEnvelope.recipientKeyAlgorithm) &&
+        Objects.equals(this.contentType, webhookReceiptEnvelope.contentType) &&
         Objects.equals(this.envelopeVersion, webhookReceiptEnvelope.envelopeVersion) &&
         Objects.equals(this.receiptGeneratorVersion, webhookReceiptEnvelope.receiptGeneratorVersion) &&
         Objects.equals(this.finalHash, webhookReceiptEnvelope.finalHash) &&
@@ -592,7 +717,7 @@ public class WebhookReceiptEnvelope {
 
   @Override
   public int hashCode() {
-    return Objects.hash(companyId, userId, deliveryPurpose, expenseSubmissionId, submittedByUserId, cheqiReceiptId, routingIdentifier, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, envelopeVersion, receiptGeneratorVersion, finalHash, clientId, createdAt);
+    return Objects.hash(companyId, supplierPartyId, supplierPartyName, userId, deliveryPurpose, expenseSubmissionId, submittedByUserId, cheqiReceiptId, parentCheqiReceiptId, routingIdentifier, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, contentType, envelopeVersion, receiptGeneratorVersion, finalHash, clientId, createdAt);
   }
 
   @Override
@@ -600,16 +725,20 @@ public class WebhookReceiptEnvelope {
     StringBuilder sb = new StringBuilder();
     sb.append("class WebhookReceiptEnvelope {\n");
     sb.append("    companyId: ").append(toIndentedString(companyId)).append("\n");
+    sb.append("    supplierPartyId: ").append(toIndentedString(supplierPartyId)).append("\n");
+    sb.append("    supplierPartyName: ").append(toIndentedString(supplierPartyName)).append("\n");
     sb.append("    userId: ").append(toIndentedString(userId)).append("\n");
     sb.append("    deliveryPurpose: ").append(toIndentedString(deliveryPurpose)).append("\n");
     sb.append("    expenseSubmissionId: ").append(toIndentedString(expenseSubmissionId)).append("\n");
     sb.append("    submittedByUserId: ").append(toIndentedString(submittedByUserId)).append("\n");
     sb.append("    cheqiReceiptId: ").append(toIndentedString(cheqiReceiptId)).append("\n");
+    sb.append("    parentCheqiReceiptId: ").append(toIndentedString(parentCheqiReceiptId)).append("\n");
     sb.append("    routingIdentifier: ").append(toIndentedString(routingIdentifier)).append("\n");
     sb.append("    encryptedEnvelope: ").append(toIndentedString(encryptedEnvelope)).append("\n");
     sb.append("    encryptedEnvelopeKey: ").append(toIndentedString(encryptedEnvelopeKey)).append("\n");
     sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
     sb.append("    recipientKeyAlgorithm: ").append(toIndentedString(recipientKeyAlgorithm)).append("\n");
+    sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
     sb.append("    envelopeVersion: ").append(toIndentedString(envelopeVersion)).append("\n");
     sb.append("    receiptGeneratorVersion: ").append(toIndentedString(receiptGeneratorVersion)).append("\n");
     sb.append("    finalHash: ").append(toIndentedString(finalHash)).append("\n");
