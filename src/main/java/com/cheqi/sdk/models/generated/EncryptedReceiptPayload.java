@@ -28,7 +28,7 @@ import javax.validation.Valid;
 
 
 /**
- * One encrypted definitive receipt payload addressed to an owner device.
+ * One encrypted definitive payload addressed to a matched recipient.
  */
 @JsonPropertyOrder({
   EncryptedReceiptPayload.JSON_PROPERTY_DEVICE_RECIPIENT_ID,
@@ -59,7 +59,7 @@ public class EncryptedReceiptPayload {
   }
 
   /**
-   * Temporary device recipient ID returned by the recipient-resolution endpoint.
+   * Temporary recipient ID returned by the recipient-resolution endpoint.
    * @return deviceRecipientId
    */
   @javax.annotation.Nonnull
@@ -85,7 +85,7 @@ public class EncryptedReceiptPayload {
   }
 
   /**
-   * Base64-encoded AES-256-GCM ciphertext for this device. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.
+   * Base64-encoded AES-256-GCM ciphertext for this recipient. After decryption, the plaintext JSON must conform to the ReceiptPayload schema shown under Receipt Management. Cheqi never receives or decrypts that plaintext.
    * @return encryptedContent
    */
   @javax.annotation.Nonnull
@@ -111,7 +111,7 @@ public class EncryptedReceiptPayload {
   }
 
   /**
-   * Base64-encoded AES content key encrypted with this device&#39;s public key.
+   * Base64-encoded AES content key encrypted with this recipient&#39;s public key.
    * @return encryptedAesKey
    */
   @javax.annotation.Nonnull

@@ -38,7 +38,8 @@ import javax.validation.Valid;
   RegisterRequest.JSON_PROPERTY_PUBLIC_KEY,
   RegisterRequest.JSON_PROPERTY_KEY_ALGORITHM,
   RegisterRequest.JSON_PROPERTY_ACCEPTS_EMPLOYEE_SUBMISSIONS,
-  RegisterRequest.JSON_PROPERTY_FORMAT_PREFERENCES
+  RegisterRequest.JSON_PROPERTY_FORMAT_PREFERENCES,
+  RegisterRequest.JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -62,6 +63,10 @@ public class RegisterRequest {
   public static final String JSON_PROPERTY_FORMAT_PREFERENCES = "formatPreferences";
   @javax.annotation.Nullable
   private List<ReceiptFormat> formatPreferences = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES = "acceptsSourceDeliveries";
+  @javax.annotation.Nullable
+  private Boolean acceptsSourceDeliveries;
 
   public RegisterRequest() { 
   }
@@ -203,6 +208,31 @@ public class RegisterRequest {
   }
 
 
+  public RegisterRequest acceptsSourceDeliveries(@javax.annotation.Nullable Boolean acceptsSourceDeliveries) {
+    this.acceptsSourceDeliveries = acceptsSourceDeliveries;
+    return this;
+  }
+
+  /**
+   * Advertise support for encrypted supplier sources and buyer profiles. Requires separate company admin approval before activation. Omit to keep the current setting.
+   * @return acceptsSourceDeliveries
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getAcceptsSourceDeliveries() {
+    return acceptsSourceDeliveries;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAcceptsSourceDeliveries(@javax.annotation.Nullable Boolean acceptsSourceDeliveries) {
+    this.acceptsSourceDeliveries = acceptsSourceDeliveries;
+  }
+
+
   /**
    * Return true if this RegisterRequest object is equal to o.
    */
@@ -219,12 +249,13 @@ public class RegisterRequest {
         Objects.equals(this.publicKey, registerRequest.publicKey) &&
         Objects.equals(this.keyAlgorithm, registerRequest.keyAlgorithm) &&
         Objects.equals(this.acceptsEmployeeSubmissions, registerRequest.acceptsEmployeeSubmissions) &&
-        Objects.equals(this.formatPreferences, registerRequest.formatPreferences);
+        Objects.equals(this.formatPreferences, registerRequest.formatPreferences) &&
+        Objects.equals(this.acceptsSourceDeliveries, registerRequest.acceptsSourceDeliveries);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, publicKey, keyAlgorithm, acceptsEmployeeSubmissions, formatPreferences);
+    return Objects.hash(name, publicKey, keyAlgorithm, acceptsEmployeeSubmissions, formatPreferences, acceptsSourceDeliveries);
   }
 
   @Override
@@ -236,6 +267,7 @@ public class RegisterRequest {
     sb.append("    keyAlgorithm: ").append(toIndentedString(keyAlgorithm)).append("\n");
     sb.append("    acceptsEmployeeSubmissions: ").append(toIndentedString(acceptsEmployeeSubmissions)).append("\n");
     sb.append("    formatPreferences: ").append(toIndentedString(formatPreferences)).append("\n");
+    sb.append("    acceptsSourceDeliveries: ").append(toIndentedString(acceptsSourceDeliveries)).append("\n");
     sb.append("}");
     return sb.toString();
   }

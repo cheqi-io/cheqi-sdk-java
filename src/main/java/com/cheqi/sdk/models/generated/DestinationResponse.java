@@ -41,7 +41,8 @@ import javax.validation.Valid;
   DestinationResponse.JSON_PROPERTY_KEY_ALGORITHM,
   DestinationResponse.JSON_PROPERTY_ACTIVE,
   DestinationResponse.JSON_PROPERTY_ACCEPTS_EMPLOYEE_SUBMISSIONS,
-  DestinationResponse.JSON_PROPERTY_FORMAT_PREFERENCES
+  DestinationResponse.JSON_PROPERTY_FORMAT_PREFERENCES,
+  DestinationResponse.JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -73,6 +74,10 @@ public class DestinationResponse {
   public static final String JSON_PROPERTY_FORMAT_PREFERENCES = "formatPreferences";
   @javax.annotation.Nullable
   private List<ReceiptFormat> formatPreferences = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES = "acceptsSourceDeliveries";
+  @javax.annotation.Nullable
+  private Boolean acceptsSourceDeliveries;
 
   public DestinationResponse() { 
   }
@@ -262,6 +267,31 @@ public class DestinationResponse {
   }
 
 
+  public DestinationResponse acceptsSourceDeliveries(@javax.annotation.Nullable Boolean acceptsSourceDeliveries) {
+    this.acceptsSourceDeliveries = acceptsSourceDeliveries;
+    return this;
+  }
+
+  /**
+   * Get acceptsSourceDeliveries
+   * @return acceptsSourceDeliveries
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getAcceptsSourceDeliveries() {
+    return acceptsSourceDeliveries;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_ACCEPTS_SOURCE_DELIVERIES)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setAcceptsSourceDeliveries(@javax.annotation.Nullable Boolean acceptsSourceDeliveries) {
+    this.acceptsSourceDeliveries = acceptsSourceDeliveries;
+  }
+
+
   /**
    * Return true if this DestinationResponse object is equal to o.
    */
@@ -280,12 +310,13 @@ public class DestinationResponse {
         Objects.equals(this.keyAlgorithm, destinationResponse.keyAlgorithm) &&
         Objects.equals(this.active, destinationResponse.active) &&
         Objects.equals(this.acceptsEmployeeSubmissions, destinationResponse.acceptsEmployeeSubmissions) &&
-        Objects.equals(this.formatPreferences, destinationResponse.formatPreferences);
+        Objects.equals(this.formatPreferences, destinationResponse.formatPreferences) &&
+        Objects.equals(this.acceptsSourceDeliveries, destinationResponse.acceptsSourceDeliveries);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, publicKey, keyAlgorithm, active, acceptsEmployeeSubmissions, formatPreferences);
+    return Objects.hash(id, name, publicKey, keyAlgorithm, active, acceptsEmployeeSubmissions, formatPreferences, acceptsSourceDeliveries);
   }
 
   @Override
@@ -299,6 +330,7 @@ public class DestinationResponse {
     sb.append("    active: ").append(toIndentedString(active)).append("\n");
     sb.append("    acceptsEmployeeSubmissions: ").append(toIndentedString(acceptsEmployeeSubmissions)).append("\n");
     sb.append("    formatPreferences: ").append(toIndentedString(formatPreferences)).append("\n");
+    sb.append("    acceptsSourceDeliveries: ").append(toIndentedString(acceptsSourceDeliveries)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
@@ -42,7 +43,8 @@ import javax.validation.Valid;
   IdentificationDetails.JSON_PROPERTY_PAYMENT_IDS,
   IdentificationDetails.JSON_PROPERTY_RECIPIENT_EMAIL,
   IdentificationDetails.JSON_PROPERTY_CHEQI_RECEIPT_ID,
-  IdentificationDetails.JSON_PROPERTY_PAIRING_CODE
+  IdentificationDetails.JSON_PROPERTY_PAIRING_CODE,
+  IdentificationDetails.JSON_PROPERTY_INVOICE_GRANT_ID
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -74,6 +76,10 @@ public class IdentificationDetails {
   public static final String JSON_PROPERTY_PAIRING_CODE = "pairingCode";
   @javax.annotation.Nullable
   private String pairingCode;
+
+  public static final String JSON_PROPERTY_INVOICE_GRANT_ID = "invoiceGrantId";
+  @javax.annotation.Nullable
+  private UUID invoiceGrantId;
 
   public IdentificationDetails() { 
   }
@@ -264,6 +270,32 @@ public class IdentificationDetails {
   }
 
 
+  public IdentificationDetails invoiceGrantId(@javax.annotation.Nullable UUID invoiceGrantId) {
+    this.invoiceGrantId = invoiceGrantId;
+    return this;
+  }
+
+  /**
+   * Approved invoice delivery grant for the authenticated issuer. Supply this field alone.
+   * @return invoiceGrantId
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_INVOICE_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getInvoiceGrantId() {
+    return invoiceGrantId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_INVOICE_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInvoiceGrantId(@javax.annotation.Nullable UUID invoiceGrantId) {
+    this.invoiceGrantId = invoiceGrantId;
+  }
+
+
   /**
    * Return true if this IdentificationDetails object is equal to o.
    */
@@ -282,12 +314,13 @@ public class IdentificationDetails {
         Objects.equals(this.paymentIds, identificationDetails.paymentIds) &&
         Objects.equals(this.recipientEmail, identificationDetails.recipientEmail) &&
         Objects.equals(this.cheqiReceiptId, identificationDetails.cheqiReceiptId) &&
-        Objects.equals(this.pairingCode, identificationDetails.pairingCode);
+        Objects.equals(this.pairingCode, identificationDetails.pairingCode) &&
+        Objects.equals(this.invoiceGrantId, identificationDetails.invoiceGrantId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentType, cardDetails, paymentAccountDetails, paymentIds, recipientEmail, cheqiReceiptId, pairingCode);
+    return Objects.hash(paymentType, cardDetails, paymentAccountDetails, paymentIds, recipientEmail, cheqiReceiptId, pairingCode, invoiceGrantId);
   }
 
   @Override
@@ -301,6 +334,7 @@ public class IdentificationDetails {
     sb.append("    recipientEmail: ").append(toIndentedString(recipientEmail)).append("\n");
     sb.append("    cheqiReceiptId: ").append(toIndentedString(cheqiReceiptId)).append("\n");
     sb.append("    pairingCode: ").append(toIndentedString(pairingCode)).append("\n");
+    sb.append("    invoiceGrantId: ").append(toIndentedString(invoiceGrantId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
  *   <li>Payment account details (IBAN)</li>
  *   <li>Customer email</li>
  * </ol>
+ * An invoice grant ID is used on its own, to send an unpaid invoice to a buyer who approved the issuer.
  * Thread-safe and designed for high-throughput matching operations.
  *
  * @see IdentificationDetails
@@ -64,7 +65,7 @@ public class MatchingService {
 
         // Validate request has at least one identifier
         if (!hasValidIdentifiers(identificationDetails)) {
-            String error = "IdentificationDetails must contain at least one identifier (card details, payment account details, or email)";
+            String error = "IdentificationDetails must contain at least one identifier (card details, payment account details, email, or invoice grant ID)";
             logger.error(error);
             throw new IllegalArgumentException(error);
         }
@@ -115,6 +116,7 @@ public class MatchingService {
                hasCheqiReceiptId(identificationDetails) ||
                hasEmail(identificationDetails) ||
                hasPairingCode(identificationDetails) ||
+               identificationDetails.getInvoiceGrantId() != null ||
                hasPaymentType(identificationDetails);
     }
 
@@ -184,6 +186,9 @@ public class MatchingService {
         }
         if (hasPairingCode(identificationDetails)) {
             identifiers.append("[PairingCode] ");
+        }
+        if (identificationDetails.getInvoiceGrantId() != null) {
+            identifiers.append("[InvoiceGrant] ");
         }
         
         logger.debug(identifiers.toString().trim());

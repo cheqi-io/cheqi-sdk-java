@@ -20,7 +20,7 @@ public class DefaultCheqiApiClient implements CheqiApiClient {
     private static final Logger logger = LoggerFactory.getLogger(DefaultCheqiApiClient.class);
 
     private static final MediaType JSON = MediaType.get("application/json; charset=utf-8");
-    private static final String USER_AGENT = "CheqiSDK/3.3.0";
+    private static final String USER_AGENT = "CheqiSDK/3.4.0";
 
     private final CheqiSDKConfig config;
     private final OkHttpClient httpClient;
@@ -309,6 +309,41 @@ public class DefaultCheqiApiClient implements CheqiApiClient {
                     null
             );
         }
+    }
+
+    @Override
+    public void confirmInvoicePayment(String cheqiReceiptId, ConfirmInvoicePaymentRequest request,
+                                      RequestOptions options) throws CheqiApiException {
+        if (request == null || request.getPaidAt() == null) {
+            throw new CheqiApiException("paidAt is required", 400, CheqiApiException.ErrorCodes.INVALID_REQUEST, null);
+        }
+        options = RequestOptions.orDefaults(options);
+        try {
+            Request httpRequest = buildPutRequest(
+                    invoicePaymentUrl(cheqiReceiptId), objectMapper.writeValueAsString(request), options);
+            responseHandler.handleVoidResponse(
+                    executeWithRetry(httpRequest, options, "confirmInvoicePayment"), "Confirm invoice payment");
+        } catch (com.fasterxml.jackson.core.JsonProcessingException exception) {
+            throw networkError(exception);
+        }
+    }
+
+    @Override
+    public void withdrawInvoicePayment(String cheqiReceiptId, RequestOptions options) throws CheqiApiException {
+        options = RequestOptions.orDefaults(options);
+        Request httpRequest = buildDeleteRequest(invoicePaymentUrl(cheqiReceiptId), options);
+        responseHandler.handleVoidResponse(
+                executeWithRetry(httpRequest, options, "withdrawInvoicePayment"), "Withdraw invoice payment");
+    }
+
+    private String invoicePaymentUrl(String cheqiReceiptId) throws CheqiApiException {
+        if (isBlank(cheqiReceiptId)) {
+            throw new CheqiApiException("cheqiReceiptId is required", 400,
+                    CheqiApiException.ErrorCodes.INVALID_REQUEST, null);
+        }
+        String segment = new HttpUrl.Builder().scheme("https").host("localhost")
+                .addPathSegment(cheqiReceiptId).build().encodedPathSegments().get(0);
+        return buildUrl(Endpoints.INVOICE_PAYMENT_ENDPOINT.getPath(segment));
     }
 
     private String buildUrl(String path) {

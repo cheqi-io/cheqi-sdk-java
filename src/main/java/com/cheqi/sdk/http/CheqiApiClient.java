@@ -37,6 +37,13 @@ public interface CheqiApiClient {
     void sendReceiptViaEmail(String customerEmail, CheqiReceipt receipt, RequestOptions options)
             throws CheqiApiException;
 
+    /** Confirms that the issuer received the full payment for an invoice. */
+    void confirmInvoicePayment(String cheqiReceiptId, ConfirmInvoicePaymentRequest request, RequestOptions options)
+            throws CheqiApiException;
+
+    /** Withdraws an earlier payment confirmation. */
+    void withdrawInvoicePayment(String cheqiReceiptId, RequestOptions options) throws CheqiApiException;
+
     StoreDTO createStore(UUID companyId, CreateStoreRequest request, RequestOptions options)
             throws CheqiApiException;
 

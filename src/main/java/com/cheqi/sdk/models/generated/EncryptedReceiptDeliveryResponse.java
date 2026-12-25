@@ -50,8 +50,8 @@ import javax.validation.Valid;
   EncryptedReceiptDeliveryResponse.JSON_PROPERTY_SUPPLIER_PARTY_ID,
   EncryptedReceiptDeliveryResponse.JSON_PROPERTY_SUPPLIER_PARTY_NAME,
   EncryptedReceiptDeliveryResponse.JSON_PROPERTY_CREATION_DATE,
-  EncryptedReceiptDeliveryResponse.JSON_PROPERTY_CONTENT_TYPE,
-  EncryptedReceiptDeliveryResponse.JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID
+  EncryptedReceiptDeliveryResponse.JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID,
+  EncryptedReceiptDeliveryResponse.JSON_PROPERTY_CONTENT_TYPE
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -153,13 +153,13 @@ public class EncryptedReceiptDeliveryResponse {
   @javax.annotation.Nullable
   private OffsetDateTime creationDate;
 
-  public static final String JSON_PROPERTY_CONTENT_TYPE = "contentType";
-  @javax.annotation.Nullable
-  private String contentType;
-
   public static final String JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID = "receiptSharingGrantId";
   @javax.annotation.Nullable
   private UUID receiptSharingGrantId;
+
+  public static final String JSON_PROPERTY_CONTENT_TYPE = "contentType";
+  @javax.annotation.Nullable
+  private String contentType;
 
   public EncryptedReceiptDeliveryResponse() { 
   }
@@ -569,31 +569,6 @@ public class EncryptedReceiptDeliveryResponse {
   }
 
 
-  public EncryptedReceiptDeliveryResponse contentType(@javax.annotation.Nullable String contentType) {
-    this.contentType = contentType;
-    return this;
-  }
-
-  /**
-   * Direct deliveries use receipt-payload for ReceiptPayload and credit-note-payload for CreditNotePayload.
-   * @return contentType
-   */
-  @javax.annotation.Nullable
-
-  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public String getContentType() {
-    return contentType;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setContentType(@javax.annotation.Nullable String contentType) {
-    this.contentType = contentType;
-  }
-
-
   public EncryptedReceiptDeliveryResponse receiptSharingGrantId(@javax.annotation.Nullable UUID receiptSharingGrantId) {
     this.receiptSharingGrantId = receiptSharingGrantId;
     return this;
@@ -617,6 +592,31 @@ public class EncryptedReceiptDeliveryResponse {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setReceiptSharingGrantId(@javax.annotation.Nullable UUID receiptSharingGrantId) {
     this.receiptSharingGrantId = receiptSharingGrantId;
+  }
+
+
+  public EncryptedReceiptDeliveryResponse contentType(@javax.annotation.Nullable String contentType) {
+    this.contentType = contentType;
+    return this;
+  }
+
+  /**
+   * Direct deliveries use receipt-payload for ReceiptPayload and credit-note-payload for CreditNotePayload.
+   * @return contentType
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public String getContentType() {
+    return contentType;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_CONTENT_TYPE)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setContentType(@javax.annotation.Nullable String contentType) {
+    this.contentType = contentType;
   }
 
 
@@ -648,13 +648,13 @@ public class EncryptedReceiptDeliveryResponse {
         Objects.equals(this.supplierPartyId, encryptedReceiptDeliveryResponse.supplierPartyId) &&
         Objects.equals(this.supplierPartyName, encryptedReceiptDeliveryResponse.supplierPartyName) &&
         Objects.equals(this.creationDate, encryptedReceiptDeliveryResponse.creationDate) &&
-        Objects.equals(this.contentType, encryptedReceiptDeliveryResponse.contentType) &&
-        Objects.equals(this.receiptSharingGrantId, encryptedReceiptDeliveryResponse.receiptSharingGrantId);
+        Objects.equals(this.receiptSharingGrantId, encryptedReceiptDeliveryResponse.receiptSharingGrantId) &&
+        Objects.equals(this.contentType, encryptedReceiptDeliveryResponse.contentType);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cheqiReceiptId, parentCheqiReceiptId, documentType, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, receiptGeneratorVersion, envelopeVersion, finalHash, deliveryPurpose, expenseSubmissionId, submittedByUserId, supplierPartyId, supplierPartyName, creationDate, contentType, receiptSharingGrantId);
+    return Objects.hash(cheqiReceiptId, parentCheqiReceiptId, documentType, encryptedEnvelope, encryptedEnvelopeKey, publicKey, recipientKeyAlgorithm, receiptGeneratorVersion, envelopeVersion, finalHash, deliveryPurpose, expenseSubmissionId, submittedByUserId, supplierPartyId, supplierPartyName, creationDate, receiptSharingGrantId, contentType);
   }
 
   @Override
@@ -677,8 +677,8 @@ public class EncryptedReceiptDeliveryResponse {
     sb.append("    supplierPartyId: ").append(toIndentedString(supplierPartyId)).append("\n");
     sb.append("    supplierPartyName: ").append(toIndentedString(supplierPartyName)).append("\n");
     sb.append("    creationDate: ").append(toIndentedString(creationDate)).append("\n");
-    sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
     sb.append("    receiptSharingGrantId: ").append(toIndentedString(receiptSharingGrantId)).append("\n");
+    sb.append("    contentType: ").append(toIndentedString(contentType)).append("\n");
     sb.append("}");
     return sb.toString();
   }

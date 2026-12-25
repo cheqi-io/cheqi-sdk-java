@@ -16,15 +16,12 @@ package com.cheqi.sdk.models.generated;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import com.cheqi.sdk.models.generated.ReceiptFormat;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import javax.validation.constraints.*;
 import javax.validation.Valid;
@@ -37,8 +34,7 @@ import javax.validation.Valid;
   MatchedRecipient.JSON_PROPERTY_OPTIONAL,
   MatchedRecipient.JSON_PROPERTY_ID,
   MatchedRecipient.JSON_PROPERTY_PUBLIC_KEY,
-  MatchedRecipient.JSON_PROPERTY_KEY_ALGORITHM,
-  MatchedRecipient.JSON_PROPERTY_ACCEPTED_FORMATS
+  MatchedRecipient.JSON_PROPERTY_KEY_ALGORITHM
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -59,10 +55,6 @@ public class MatchedRecipient {
   @javax.annotation.Nullable
   private String keyAlgorithm;
 
-  public static final String JSON_PROPERTY_ACCEPTED_FORMATS = "acceptedFormats";
-  @javax.annotation.Nullable
-  private List<ReceiptFormat> acceptedFormats = new ArrayList<>();
-
   public MatchedRecipient() { 
   }
 
@@ -72,7 +64,7 @@ public class MatchedRecipient {
   }
 
   /**
-   * True when the issuer may omit this encrypted copy. Every matched device still requires a copy.
+   * True when the issuer may omit this encrypted copy. Supply one copy for every other recipient.
    * @return optional
    */
   @javax.annotation.Nullable
@@ -166,40 +158,6 @@ public class MatchedRecipient {
   }
 
 
-  public MatchedRecipient acceptedFormats(@javax.annotation.Nullable List<ReceiptFormat> acceptedFormats) {
-    this.acceptedFormats = acceptedFormats;
-    return this;
-  }
-
-  public MatchedRecipient addAcceptedFormatsItem(ReceiptFormat acceptedFormatsItem) {
-    if (this.acceptedFormats == null) {
-      this.acceptedFormats = new ArrayList<>();
-    }
-    this.acceptedFormats.add(acceptedFormatsItem);
-    return this;
-  }
-
-  /**
-   * Receipt formats this recipient accepts (e.g., CHEQI, UBL_PURCHASE_RECEIPT).
-   * @return acceptedFormats
-   */
-  @javax.annotation.Nullable
-  @Valid
-
-  @JsonProperty(JSON_PROPERTY_ACCEPTED_FORMATS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<ReceiptFormat> getAcceptedFormats() {
-    return acceptedFormats;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_ACCEPTED_FORMATS)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setAcceptedFormats(@javax.annotation.Nullable List<ReceiptFormat> acceptedFormats) {
-    this.acceptedFormats = acceptedFormats;
-  }
-
-
   /**
    * Return true if this MatchedRecipient object is equal to o.
    */
@@ -215,13 +173,12 @@ public class MatchedRecipient {
     return Objects.equals(this.optional, matchedRecipient.optional) &&
         Objects.equals(this.id, matchedRecipient.id) &&
         Objects.equals(this.publicKey, matchedRecipient.publicKey) &&
-        Objects.equals(this.keyAlgorithm, matchedRecipient.keyAlgorithm) &&
-        Objects.equals(this.acceptedFormats, matchedRecipient.acceptedFormats);
+        Objects.equals(this.keyAlgorithm, matchedRecipient.keyAlgorithm);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(optional, id, publicKey, keyAlgorithm, acceptedFormats);
+    return Objects.hash(optional, id, publicKey, keyAlgorithm);
   }
 
   @Override
@@ -232,7 +189,6 @@ public class MatchedRecipient {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    publicKey: ").append(toIndentedString(publicKey)).append("\n");
     sb.append("    keyAlgorithm: ").append(toIndentedString(keyAlgorithm)).append("\n");
-    sb.append("    acceptedFormats: ").append(toIndentedString(acceptedFormats)).append("\n");
     sb.append("}");
     return sb.toString();
   }
