@@ -11,6 +11,7 @@ public enum Endpoints {
     CLIENT_RECEIPT_DOWNLOAD_ENDPOINT("/receipt/download"),
     ENCRYPTED_CREDIT_NOTE_ENDPOINT("/credit-note/encrypted"),
     EMAIL_RECEIPT_ENDPOINT("/receipt/email"),
+    INVOICE_PAYMENT_ENDPOINT("/invoices/%s/payment"),
     COMPANY_INVITE_EMPLOYEES_ENDPOINT("/company/%s/invite/employees"),
     RECEIPT_DESTINATIONS_ENDPOINT("/company/receipt-destinations"),
     RECEIPT_DESTINATION_ENDPOINT("/company/receipt-destinations/%s"),

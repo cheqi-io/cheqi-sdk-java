@@ -11,6 +11,7 @@ import com.cheqi.sdk.download.DownloadService;
 import com.cheqi.sdk.encryption.EncryptionService;
 import com.cheqi.sdk.http.CheqiApiClient;
 import com.cheqi.sdk.http.DefaultCheqiApiClient;
+import com.cheqi.sdk.invoice.InvoiceService;
 import com.cheqi.sdk.matching.MatchingService;
 import com.cheqi.sdk.oauth.OAuthService;
 import com.cheqi.sdk.receipt.ReceiptService;
@@ -48,6 +49,7 @@ public class CheqiSDK {
     private final VerificationService verificationService;
     private final CreditNoteService creditNoteService;
     private final OAuthService oauthService;
+    private final InvoiceService invoiceService;
 
 
     private CheqiSDK(CheqiSDKConfig config) {
@@ -70,6 +72,7 @@ public class CheqiSDK {
         this.webhookService = new WebhookService(apiClient);
         this.creditNoteService = new CreditNoteService(apiClient, encryptionService, matchingService);
         this.oauthService = new OAuthService(apiClient);
+        this.invoiceService = new InvoiceService(apiClient);
     }
 
     /**
@@ -174,6 +177,11 @@ public class CheqiSDK {
      */
     public CreditNoteService getCreditNoteService() {
         return creditNoteService;
+    }
+
+    /** Gets the service that tells buyers when their invoice was paid. */
+    public InvoiceService getInvoiceService() {
+        return invoiceService;
     }
 
     /** Gets the OAuth service for requesting per-Grant Company access tokens. */

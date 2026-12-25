@@ -2,6 +2,9 @@ package com.cheqi.sdk.http;
 
 import com.cheqi.sdk.config.CheqiSDKConfig;
 import com.cheqi.sdk.config.ObjectMapperConfig;
+import com.cheqi.sdk.http.exceptions.CheqiApiException;
+import com.cheqi.sdk.invoice.InvoiceService;
+import com.cheqi.sdk.matching.MatchingService;
 import com.cheqi.sdk.models.generated.*;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
@@ -10,13 +13,16 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DefaultCheqiApiClientTest {
 
@@ -75,6 +81,37 @@ class DefaultCheqiApiClientTest {
             ), calls);
             assertEquals("receipt-1", OBJECT_MAPPER.readTree(bodies.get(3)).at("/receiptIds/0").asText());
             assertEquals("https://example.com/hook", OBJECT_MAPPER.readTree(bodies.get(5)).at("/notificationUrl").asText());
+        } finally {
+            server.stop(0);
+        }
+    }
+
+    @Test
+    void invoicesUseTheBuyersGrantAndPaymentRoutes() throws Exception {
+        var grantId = UUID.randomUUID();
+        List<String> calls = new ArrayList<>();
+        List<String> bodies = new ArrayList<>();
+        HttpServer server = httpServer("/", exchange -> {
+            calls.add(exchange.getRequestMethod() + " " + exchange.getRequestURI().getRawPath());
+            bodies.add(new String(exchange.getRequestBody().readAllBytes()));
+            if (calls.size() == 1) send(exchange, 200, "{\"routeFound\":true}");
+            else { exchange.sendResponseHeaders(204, -1); exchange.close(); }
+        });
+        try {
+            var client = new DefaultCheqiApiClient(configFor(server));
+            var options = RequestOptions.withAccessToken("oauth-token");
+            var invoices = new InvoiceService(client);
+            new MatchingService(client)
+                    .matchCustomer(new IdentificationDetails().invoiceGrantId(grantId), options);
+            invoices.confirmPayment("CHQ/1", LocalDate.of(2027, 1, 28), options);
+            invoices.withdrawPayment("CHQ/1", options);
+            assertEquals(List.of("POST /recipient/resolve", "PUT /invoices/CHQ%2F1/payment",
+                    "DELETE /invoices/CHQ%2F1/payment"), calls);
+            assertEquals("{\"invoiceGrantId\":\"" + grantId + "\"}", bodies.get(0));
+            assertEquals("{\"paidAt\":\"2027-01-28\"}", bodies.get(1));
+            assertThrows(CheqiApiException.class, () -> invoices.confirmPayment(" ", LocalDate.now(), options));
+            assertThrows(CheqiApiException.class, () -> invoices.confirmPayment("CHQ-1", null, options));
+            assertEquals(3, calls.size());
         } finally {
             server.stop(0);
         }

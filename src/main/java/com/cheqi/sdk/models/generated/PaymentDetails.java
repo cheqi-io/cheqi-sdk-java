@@ -23,6 +23,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
+import java.net.URI;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,7 +50,8 @@ import javax.validation.Valid;
   PaymentDetails.JSON_PROPERTY_ROUNDING_AMOUNT,
   PaymentDetails.JSON_PROPERTY_DUE_DATE,
   PaymentDetails.JSON_PROPERTY_PAYMENT_TERMS,
-  PaymentDetails.JSON_PROPERTY_PAYMENT_METHODS
+  PaymentDetails.JSON_PROPERTY_PAYMENT_METHODS,
+  PaymentDetails.JSON_PROPERTY_PAYMENT_URL
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -110,6 +112,10 @@ public class PaymentDetails {
   @javax.annotation.Nullable
   private List<@Valid PaymentMethod> paymentMethods = new ArrayList<>();
 
+  public static final String JSON_PROPERTY_PAYMENT_URL = "paymentUrl";
+  @javax.annotation.Nullable
+  private URI paymentUrl;
+
   public PaymentDetails() { 
   }
 
@@ -119,7 +125,7 @@ public class PaymentDetails {
   }
 
   /**
-   * Issuer-supplied payment means code, such as 10 for cash, 48 for card, or 49 for direct debit.
+   * Issuer-supplied payment means code, such as 10 for cash, 30 for bank transfer, 48 for card, 49 for direct debit or 58 for SEPA transfer.
    * @return paymentMeansCode
    */
   @javax.annotation.Nullable
@@ -219,7 +225,7 @@ public class PaymentDetails {
   }
 
   /**
-   * Payment-account identifier when applicable.
+   * Payment-account identifier when applicable. For an unpaid invoice with code 30 or 58, supply the IBAN you want to be paid on. You can add paymentUrl as well.
    * @return accountIdentifier
    */
   @javax.annotation.Nullable
@@ -476,6 +482,32 @@ public class PaymentDetails {
   }
 
 
+  public PaymentDetails paymentUrl(@javax.annotation.Nullable URI paymentUrl) {
+    this.paymentUrl = paymentUrl;
+    return this;
+  }
+
+  /**
+   * Optional issuer-supplied HTTPS checkout URL for this invoice, in addition to the account to be paid on.
+   * @return paymentUrl
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_PAYMENT_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public URI getPaymentUrl() {
+    return paymentUrl;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_PAYMENT_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPaymentUrl(@javax.annotation.Nullable URI paymentUrl) {
+    this.paymentUrl = paymentUrl;
+  }
+
+
   /**
    * Return true if this PaymentDetails object is equal to o.
    */
@@ -501,12 +533,13 @@ public class PaymentDetails {
         Objects.equals(this.roundingAmount, paymentDetails.roundingAmount) &&
         Objects.equals(this.dueDate, paymentDetails.dueDate) &&
         Objects.equals(this.paymentTerms, paymentDetails.paymentTerms) &&
-        Objects.equals(this.paymentMethods, paymentDetails.paymentMethods);
+        Objects.equals(this.paymentMethods, paymentDetails.paymentMethods) &&
+        Objects.equals(this.paymentUrl, paymentDetails.paymentUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(paymentMeansCode, description, cardProvider, cardLastFour, accountIdentifier, accountIdentifierType, merchantId, paymentTerminalId, paidAmount, amountDue, roundingAmount, dueDate, paymentTerms, paymentMethods);
+    return Objects.hash(paymentMeansCode, description, cardProvider, cardLastFour, accountIdentifier, accountIdentifierType, merchantId, paymentTerminalId, paidAmount, amountDue, roundingAmount, dueDate, paymentTerms, paymentMethods, paymentUrl);
   }
 
   @Override
@@ -527,6 +560,7 @@ public class PaymentDetails {
     sb.append("    dueDate: ").append(toIndentedString(dueDate)).append("\n");
     sb.append("    paymentTerms: ").append(toIndentedString(paymentTerms)).append("\n");
     sb.append("    paymentMethods: ").append(toIndentedString(paymentMethods)).append("\n");
+    sb.append("    paymentUrl: ").append(toIndentedString(paymentUrl)).append("\n");
     sb.append("}");
     return sb.toString();
   }

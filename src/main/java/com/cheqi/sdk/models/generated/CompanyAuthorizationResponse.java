@@ -40,7 +40,8 @@ import javax.validation.Valid;
   CompanyAuthorizationResponse.JSON_PROPERTY_TOKEN_TYPE,
   CompanyAuthorizationResponse.JSON_PROPERTY_EXPIRES_IN,
   CompanyAuthorizationResponse.JSON_PROPERTY_REFRESH_TOKEN,
-  CompanyAuthorizationResponse.JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID
+  CompanyAuthorizationResponse.JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID,
+  CompanyAuthorizationResponse.JSON_PROPERTY_INVOICE_GRANT_ID
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -68,6 +69,10 @@ public class CompanyAuthorizationResponse {
   public static final String JSON_PROPERTY_RECEIPT_SHARING_GRANT_ID = "receipt_sharing_grant_id";
   @javax.annotation.Nullable
   private UUID receiptSharingGrantId;
+
+  public static final String JSON_PROPERTY_INVOICE_GRANT_ID = "invoice_grant_id";
+  @javax.annotation.Nullable
+  private UUID invoiceGrantId;
 
   public CompanyAuthorizationResponse() { 
   }
@@ -112,7 +117,7 @@ public class CompanyAuthorizationResponse {
   }
 
   /**
-   * Delegated access token for an approved personal receipt grant.
+   * Delegated access token for approved personal receipt or invoice access.
    * @return accessToken
    */
   @javax.annotation.Nullable
@@ -232,6 +237,32 @@ public class CompanyAuthorizationResponse {
   }
 
 
+  public CompanyAuthorizationResponse invoiceGrantId(@javax.annotation.Nullable UUID invoiceGrantId) {
+    this.invoiceGrantId = invoiceGrantId;
+    return this;
+  }
+
+  /**
+   * Reusable buyer routing reference for the authorized invoice issuer.
+   * @return invoiceGrantId
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_INVOICE_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public UUID getInvoiceGrantId() {
+    return invoiceGrantId;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_INVOICE_GRANT_ID)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setInvoiceGrantId(@javax.annotation.Nullable UUID invoiceGrantId) {
+    this.invoiceGrantId = invoiceGrantId;
+  }
+
+
   /**
    * Return true if this CompanyAuthorizationResponse object is equal to o.
    */
@@ -249,12 +280,13 @@ public class CompanyAuthorizationResponse {
         Objects.equals(this.tokenType, companyAuthorizationResponse.tokenType) &&
         Objects.equals(this.expiresIn, companyAuthorizationResponse.expiresIn) &&
         Objects.equals(this.refreshToken, companyAuthorizationResponse.refreshToken) &&
-        Objects.equals(this.receiptSharingGrantId, companyAuthorizationResponse.receiptSharingGrantId);
+        Objects.equals(this.receiptSharingGrantId, companyAuthorizationResponse.receiptSharingGrantId) &&
+        Objects.equals(this.invoiceGrantId, companyAuthorizationResponse.invoiceGrantId);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId);
+    return Objects.hash(grants, accessToken, tokenType, expiresIn, refreshToken, receiptSharingGrantId, invoiceGrantId);
   }
 
   @Override
@@ -267,6 +299,7 @@ public class CompanyAuthorizationResponse {
     sb.append("    expiresIn: ").append(toIndentedString(expiresIn)).append("\n");
     sb.append("    refreshToken: ").append(toIndentedString(refreshToken)).append("\n");
     sb.append("    receiptSharingGrantId: ").append(toIndentedString(receiptSharingGrantId)).append("\n");
+    sb.append("    invoiceGrantId: ").append(toIndentedString(invoiceGrantId)).append("\n");
     sb.append("}");
     return sb.toString();
   }

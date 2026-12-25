@@ -32,7 +32,7 @@ import javax.validation.Valid;
 
 
 /**
- * Encrypted definitive receipt payloads submitted for on-device formatting.
+ * Encrypted definitive receipt payloads submitted for recipient-side formatting.
  */
 @JsonPropertyOrder({
   EncryptedReceiptEnvelope.JSON_PROPERTY_MATCH_ID,
@@ -156,7 +156,7 @@ public class EncryptedReceiptEnvelope {
   }
 
   /**
-   * One independently encrypted copy per matched device. Application recipients marked optional may be omitted. A sharing-only submission requires at least one eligible copy.
+   * One independently encrypted copy per matched recipient. Application recipients marked optional may be omitted. A sharing-only submission requires at least one eligible copy.
    * @return deviceDeliveries
    */
   @javax.annotation.Nonnull

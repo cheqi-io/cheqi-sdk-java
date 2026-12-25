@@ -24,6 +24,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -45,7 +46,8 @@ import javax.validation.Valid;
   ReceiptEnvelope.JSON_PROPERTY_EXPENSE_SUBMISSION,
   ReceiptEnvelope.JSON_PROPERTY_RECEIPT_GENERATOR_VERSION,
   ReceiptEnvelope.JSON_PROPERTY_RECEIPT_UUID,
-  ReceiptEnvelope.JSON_PROPERTY_DOCUMENT_PROFILES
+  ReceiptEnvelope.JSON_PROPERTY_DOCUMENT_PROFILES,
+  ReceiptEnvelope.JSON_PROPERTY_PAYMENT_URL
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
@@ -77,6 +79,10 @@ public class ReceiptEnvelope {
   public static final String JSON_PROPERTY_DOCUMENT_PROFILES = "documentProfiles";
   @javax.annotation.Nullable
   private List<ReceiptDocumentProfile> documentProfiles = new ArrayList<>();
+
+  public static final String JSON_PROPERTY_PAYMENT_URL = "paymentUrl";
+  @javax.annotation.Nullable
+  private URI paymentUrl;
 
   public ReceiptEnvelope() { 
   }
@@ -283,6 +289,32 @@ public class ReceiptEnvelope {
   }
 
 
+  public ReceiptEnvelope paymentUrl(@javax.annotation.Nullable URI paymentUrl) {
+    this.paymentUrl = paymentUrl;
+    return this;
+  }
+
+  /**
+   * Optional issuer-supplied HTTPS checkout URL for this invoice.
+   * @return paymentUrl
+   */
+  @javax.annotation.Nullable
+  @Valid
+
+  @JsonProperty(JSON_PROPERTY_PAYMENT_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public URI getPaymentUrl() {
+    return paymentUrl;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_PAYMENT_URL)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPaymentUrl(@javax.annotation.Nullable URI paymentUrl) {
+    this.paymentUrl = paymentUrl;
+  }
+
+
   /**
    * Return true if this ReceiptEnvelope object is equal to o.
    */
@@ -301,12 +333,13 @@ public class ReceiptEnvelope {
         Objects.equals(this.expenseSubmission, receiptEnvelope.expenseSubmission) &&
         Objects.equals(this.receiptGeneratorVersion, receiptEnvelope.receiptGeneratorVersion) &&
         Objects.equals(this.receiptUuid, receiptEnvelope.receiptUuid) &&
-        Objects.equals(this.documentProfiles, receiptEnvelope.documentProfiles);
+        Objects.equals(this.documentProfiles, receiptEnvelope.documentProfiles) &&
+        Objects.equals(this.paymentUrl, receiptEnvelope.paymentUrl);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cheqiReceiptId, documents, envelopeVersion, expenseSubmission, receiptGeneratorVersion, receiptUuid, documentProfiles);
+    return Objects.hash(cheqiReceiptId, documents, envelopeVersion, expenseSubmission, receiptGeneratorVersion, receiptUuid, documentProfiles, paymentUrl);
   }
 
   @Override
@@ -320,6 +353,7 @@ public class ReceiptEnvelope {
     sb.append("    receiptGeneratorVersion: ").append(toIndentedString(receiptGeneratorVersion)).append("\n");
     sb.append("    receiptUuid: ").append(toIndentedString(receiptUuid)).append("\n");
     sb.append("    documentProfiles: ").append(toIndentedString(documentProfiles)).append("\n");
+    sb.append("    paymentUrl: ").append(toIndentedString(paymentUrl)).append("\n");
     sb.append("}");
     return sb.toString();
   }
