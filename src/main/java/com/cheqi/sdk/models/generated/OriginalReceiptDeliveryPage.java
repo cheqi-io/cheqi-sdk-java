@@ -16,7 +16,7 @@ package com.cheqi.sdk.models.generated;
 import java.util.Objects;
 import java.util.Map;
 import java.util.HashMap;
-import com.cheqi.sdk.models.generated.SourceInboxDelivery;
+import com.cheqi.sdk.models.generated.OriginalReceiptDelivery;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -32,32 +32,32 @@ import javax.validation.Valid;
 
 
 /**
- * SourceInboxPage
+ * OriginalReceiptDeliveryPage
  */
 @JsonPropertyOrder({
-  SourceInboxPage.JSON_PROPERTY_DELIVERIES,
-  SourceInboxPage.JSON_PROPERTY_NEXT_CURSOR
+  OriginalReceiptDeliveryPage.JSON_PROPERTY_DELIVERIES,
+  OriginalReceiptDeliveryPage.JSON_PROPERTY_NEXT_CURSOR
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
-public class SourceInboxPage {
+public class OriginalReceiptDeliveryPage {
   public static final String JSON_PROPERTY_DELIVERIES = "deliveries";
   @javax.annotation.Nullable
-  private List<@Valid SourceInboxDelivery> deliveries = new ArrayList<>();
+  private List<@Valid OriginalReceiptDelivery> deliveries = new ArrayList<>();
 
   public static final String JSON_PROPERTY_NEXT_CURSOR = "nextCursor";
   @javax.annotation.Nullable
   private UUID nextCursor;
 
-  public SourceInboxPage() { 
+  public OriginalReceiptDeliveryPage() { 
   }
 
-  public SourceInboxPage deliveries(@javax.annotation.Nullable List<@Valid SourceInboxDelivery> deliveries) {
+  public OriginalReceiptDeliveryPage deliveries(@javax.annotation.Nullable List<@Valid OriginalReceiptDelivery> deliveries) {
     this.deliveries = deliveries;
     return this;
   }
 
-  public SourceInboxPage addDeliveriesItem(SourceInboxDelivery deliveriesItem) {
+  public OriginalReceiptDeliveryPage addDeliveriesItem(OriginalReceiptDelivery deliveriesItem) {
     if (this.deliveries == null) {
       this.deliveries = new ArrayList<>();
     }
@@ -74,19 +74,19 @@ public class SourceInboxPage {
 
   @JsonProperty(JSON_PROPERTY_DELIVERIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public List<@Valid SourceInboxDelivery> getDeliveries() {
+  public List<@Valid OriginalReceiptDelivery> getDeliveries() {
     return deliveries;
   }
 
 
   @JsonProperty(JSON_PROPERTY_DELIVERIES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setDeliveries(@javax.annotation.Nullable List<@Valid SourceInboxDelivery> deliveries) {
+  public void setDeliveries(@javax.annotation.Nullable List<@Valid OriginalReceiptDelivery> deliveries) {
     this.deliveries = deliveries;
   }
 
 
-  public SourceInboxPage nextCursor(@javax.annotation.Nullable UUID nextCursor) {
+  public OriginalReceiptDeliveryPage nextCursor(@javax.annotation.Nullable UUID nextCursor) {
     this.nextCursor = nextCursor;
     return this;
   }
@@ -113,7 +113,7 @@ public class SourceInboxPage {
 
 
   /**
-   * Return true if this SourceInboxPage object is equal to o.
+   * Return true if this OriginalReceiptDeliveryPage object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -123,9 +123,9 @@ public class SourceInboxPage {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    SourceInboxPage sourceInboxPage = (SourceInboxPage) o;
-    return Objects.equals(this.deliveries, sourceInboxPage.deliveries) &&
-        Objects.equals(this.nextCursor, sourceInboxPage.nextCursor);
+    OriginalReceiptDeliveryPage originalReceiptDeliveryPage = (OriginalReceiptDeliveryPage) o;
+    return Objects.equals(this.deliveries, originalReceiptDeliveryPage.deliveries) &&
+        Objects.equals(this.nextCursor, originalReceiptDeliveryPage.nextCursor);
   }
 
   @Override
@@ -136,7 +136,7 @@ public class SourceInboxPage {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class SourceInboxPage {\n");
+    sb.append("class OriginalReceiptDeliveryPage {\n");
     sb.append("    deliveries: ").append(toIndentedString(deliveries)).append("\n");
     sb.append("    nextCursor: ").append(toIndentedString(nextCursor)).append("\n");
     sb.append("}");

@@ -36,13 +36,13 @@ import javax.validation.Valid;
  * PageWebhookCompanyInvitationAccepted
  */
 @JsonPropertyOrder({
-  PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_TOTAL_PAGES,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_TOTAL_ELEMENTS,
-  PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_NUMBER_OF_ELEMENTS,
+  PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_TOTAL_PAGES,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_PAGEABLE,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_SORT,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_FIRST,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_LAST,
+  PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_NUMBER_OF_ELEMENTS,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_SIZE,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_CONTENT,
   PageWebhookCompanyInvitationAccepted.JSON_PROPERTY_NUMBER,
@@ -51,17 +51,13 @@ import javax.validation.Valid;
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class PageWebhookCompanyInvitationAccepted {
-  public static final String JSON_PROPERTY_TOTAL_PAGES = "totalPages";
-  @javax.annotation.Nullable
-  private Integer totalPages;
-
   public static final String JSON_PROPERTY_TOTAL_ELEMENTS = "totalElements";
   @javax.annotation.Nullable
   private Long totalElements;
 
-  public static final String JSON_PROPERTY_NUMBER_OF_ELEMENTS = "numberOfElements";
+  public static final String JSON_PROPERTY_TOTAL_PAGES = "totalPages";
   @javax.annotation.Nullable
-  private Integer numberOfElements;
+  private Integer totalPages;
 
   public static final String JSON_PROPERTY_PAGEABLE = "pageable";
   @javax.annotation.Nullable
@@ -78,6 +74,10 @@ public class PageWebhookCompanyInvitationAccepted {
   public static final String JSON_PROPERTY_LAST = "last";
   @javax.annotation.Nullable
   private Boolean last;
+
+  public static final String JSON_PROPERTY_NUMBER_OF_ELEMENTS = "numberOfElements";
+  @javax.annotation.Nullable
+  private Integer numberOfElements;
 
   public static final String JSON_PROPERTY_SIZE = "size";
   @javax.annotation.Nullable
@@ -97,31 +97,6 @@ public class PageWebhookCompanyInvitationAccepted {
 
   public PageWebhookCompanyInvitationAccepted() { 
   }
-
-  public PageWebhookCompanyInvitationAccepted totalPages(@javax.annotation.Nullable Integer totalPages) {
-    this.totalPages = totalPages;
-    return this;
-  }
-
-  /**
-   * Get totalPages
-   * @return totalPages
-   */
-  @javax.annotation.Nullable
-
-  @JsonProperty(JSON_PROPERTY_TOTAL_PAGES)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Integer getTotalPages() {
-    return totalPages;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_TOTAL_PAGES)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setTotalPages(@javax.annotation.Nullable Integer totalPages) {
-    this.totalPages = totalPages;
-  }
-
 
   public PageWebhookCompanyInvitationAccepted totalElements(@javax.annotation.Nullable Long totalElements) {
     this.totalElements = totalElements;
@@ -148,28 +123,28 @@ public class PageWebhookCompanyInvitationAccepted {
   }
 
 
-  public PageWebhookCompanyInvitationAccepted numberOfElements(@javax.annotation.Nullable Integer numberOfElements) {
-    this.numberOfElements = numberOfElements;
+  public PageWebhookCompanyInvitationAccepted totalPages(@javax.annotation.Nullable Integer totalPages) {
+    this.totalPages = totalPages;
     return this;
   }
 
   /**
-   * Get numberOfElements
-   * @return numberOfElements
+   * Get totalPages
+   * @return totalPages
    */
   @javax.annotation.Nullable
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ELEMENTS)
+  @JsonProperty(JSON_PROPERTY_TOTAL_PAGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Integer getNumberOfElements() {
-    return numberOfElements;
+  public Integer getTotalPages() {
+    return totalPages;
   }
 
 
-  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ELEMENTS)
+  @JsonProperty(JSON_PROPERTY_TOTAL_PAGES)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setNumberOfElements(@javax.annotation.Nullable Integer numberOfElements) {
-    this.numberOfElements = numberOfElements;
+  public void setTotalPages(@javax.annotation.Nullable Integer totalPages) {
+    this.totalPages = totalPages;
   }
 
 
@@ -272,6 +247,31 @@ public class PageWebhookCompanyInvitationAccepted {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setLast(@javax.annotation.Nullable Boolean last) {
     this.last = last;
+  }
+
+
+  public PageWebhookCompanyInvitationAccepted numberOfElements(@javax.annotation.Nullable Integer numberOfElements) {
+    this.numberOfElements = numberOfElements;
+    return this;
+  }
+
+  /**
+   * Get numberOfElements
+   * @return numberOfElements
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ELEMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Integer getNumberOfElements() {
+    return numberOfElements;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_NUMBER_OF_ELEMENTS)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNumberOfElements(@javax.annotation.Nullable Integer numberOfElements) {
+    this.numberOfElements = numberOfElements;
   }
 
 
@@ -396,13 +396,13 @@ public class PageWebhookCompanyInvitationAccepted {
       return false;
     }
     PageWebhookCompanyInvitationAccepted pageWebhookCompanyInvitationAccepted = (PageWebhookCompanyInvitationAccepted) o;
-    return Objects.equals(this.totalPages, pageWebhookCompanyInvitationAccepted.totalPages) &&
-        Objects.equals(this.totalElements, pageWebhookCompanyInvitationAccepted.totalElements) &&
-        Objects.equals(this.numberOfElements, pageWebhookCompanyInvitationAccepted.numberOfElements) &&
+    return Objects.equals(this.totalElements, pageWebhookCompanyInvitationAccepted.totalElements) &&
+        Objects.equals(this.totalPages, pageWebhookCompanyInvitationAccepted.totalPages) &&
         Objects.equals(this.pageable, pageWebhookCompanyInvitationAccepted.pageable) &&
         Objects.equals(this.sort, pageWebhookCompanyInvitationAccepted.sort) &&
         Objects.equals(this.first, pageWebhookCompanyInvitationAccepted.first) &&
         Objects.equals(this.last, pageWebhookCompanyInvitationAccepted.last) &&
+        Objects.equals(this.numberOfElements, pageWebhookCompanyInvitationAccepted.numberOfElements) &&
         Objects.equals(this.size, pageWebhookCompanyInvitationAccepted.size) &&
         Objects.equals(this.content, pageWebhookCompanyInvitationAccepted.content) &&
         Objects.equals(this.number, pageWebhookCompanyInvitationAccepted.number) &&
@@ -411,20 +411,20 @@ public class PageWebhookCompanyInvitationAccepted {
 
   @Override
   public int hashCode() {
-    return Objects.hash(totalPages, totalElements, numberOfElements, pageable, sort, first, last, size, content, number, empty);
+    return Objects.hash(totalElements, totalPages, pageable, sort, first, last, numberOfElements, size, content, number, empty);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PageWebhookCompanyInvitationAccepted {\n");
-    sb.append("    totalPages: ").append(toIndentedString(totalPages)).append("\n");
     sb.append("    totalElements: ").append(toIndentedString(totalElements)).append("\n");
-    sb.append("    numberOfElements: ").append(toIndentedString(numberOfElements)).append("\n");
+    sb.append("    totalPages: ").append(toIndentedString(totalPages)).append("\n");
     sb.append("    pageable: ").append(toIndentedString(pageable)).append("\n");
     sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
     sb.append("    first: ").append(toIndentedString(first)).append("\n");
     sb.append("    last: ").append(toIndentedString(last)).append("\n");
+    sb.append("    numberOfElements: ").append(toIndentedString(numberOfElements)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    number: ").append(toIndentedString(number)).append("\n");

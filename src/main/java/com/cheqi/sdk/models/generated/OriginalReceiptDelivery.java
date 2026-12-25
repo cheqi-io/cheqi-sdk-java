@@ -37,27 +37,27 @@ import javax.validation.Valid;
  * One supplier payload and an independently encrypted buyer profile for a company destination. Decrypt each object locally. The supplier party snapshot is a fallback for older payloads.
  */
 @JsonPropertyOrder({
-  SourceInboxDelivery.JSON_PROPERTY_DELIVERY_ID,
-  SourceInboxDelivery.JSON_PROPERTY_DESTINATION_ID,
-  SourceInboxDelivery.JSON_PROPERTY_CHEQI_RECEIPT_ID,
-  SourceInboxDelivery.JSON_PROPERTY_RECEIPT_UUID,
-  SourceInboxDelivery.JSON_PROPERTY_DOCUMENT_TYPE,
-  SourceInboxDelivery.JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID,
-  SourceInboxDelivery.JSON_PROPERTY_SUPPLIER_PARTY_ID,
-  SourceInboxDelivery.JSON_PROPERTY_SUPPLIER_PARTY,
-  SourceInboxDelivery.JSON_PROPERTY_STORE_ID,
-  SourceInboxDelivery.JSON_PROPERTY_STORE,
-  SourceInboxDelivery.JSON_PROPERTY_PUBLIC_KEY,
-  SourceInboxDelivery.JSON_PROPERTY_RECIPIENT_KEY_ALGORITHM,
-  SourceInboxDelivery.JSON_PROPERTY_ENVELOPE,
-  SourceInboxDelivery.JSON_PROPERTY_ENROLLMENT_ID,
-  SourceInboxDelivery.JSON_PROPERTY_CUSTOMER_REVISION,
-  SourceInboxDelivery.JSON_PROPERTY_CREATED_AT,
-  SourceInboxDelivery.JSON_PROPERTY_EXPIRES_AT
+  OriginalReceiptDelivery.JSON_PROPERTY_DELIVERY_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_DESTINATION_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_CHEQI_RECEIPT_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_RECEIPT_UUID,
+  OriginalReceiptDelivery.JSON_PROPERTY_DOCUMENT_TYPE,
+  OriginalReceiptDelivery.JSON_PROPERTY_PARENT_CHEQI_RECEIPT_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_SUPPLIER_PARTY_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_SUPPLIER_PARTY,
+  OriginalReceiptDelivery.JSON_PROPERTY_STORE_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_STORE,
+  OriginalReceiptDelivery.JSON_PROPERTY_PUBLIC_KEY,
+  OriginalReceiptDelivery.JSON_PROPERTY_RECIPIENT_KEY_ALGORITHM,
+  OriginalReceiptDelivery.JSON_PROPERTY_ENVELOPE,
+  OriginalReceiptDelivery.JSON_PROPERTY_ENROLLMENT_ID,
+  OriginalReceiptDelivery.JSON_PROPERTY_CUSTOMER_REVISION,
+  OriginalReceiptDelivery.JSON_PROPERTY_CREATED_AT,
+  OriginalReceiptDelivery.JSON_PROPERTY_EXPIRES_AT
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
-public class SourceInboxDelivery {
+public class OriginalReceiptDelivery {
   public static final String JSON_PROPERTY_DELIVERY_ID = "deliveryId";
   @javax.annotation.Nullable
   private UUID deliveryId;
@@ -126,10 +126,10 @@ public class SourceInboxDelivery {
   @javax.annotation.Nullable
   private OffsetDateTime expiresAt;
 
-  public SourceInboxDelivery() { 
+  public OriginalReceiptDelivery() { 
   }
 
-  public SourceInboxDelivery deliveryId(@javax.annotation.Nullable UUID deliveryId) {
+  public OriginalReceiptDelivery deliveryId(@javax.annotation.Nullable UUID deliveryId) {
     this.deliveryId = deliveryId;
     return this;
   }
@@ -155,7 +155,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery destinationId(@javax.annotation.Nullable UUID destinationId) {
+  public OriginalReceiptDelivery destinationId(@javax.annotation.Nullable UUID destinationId) {
     this.destinationId = destinationId;
     return this;
   }
@@ -181,7 +181,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery cheqiReceiptId(@javax.annotation.Nullable String cheqiReceiptId) {
+  public OriginalReceiptDelivery cheqiReceiptId(@javax.annotation.Nullable String cheqiReceiptId) {
     this.cheqiReceiptId = cheqiReceiptId;
     return this;
   }
@@ -206,7 +206,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery receiptUuid(@javax.annotation.Nullable UUID receiptUuid) {
+  public OriginalReceiptDelivery receiptUuid(@javax.annotation.Nullable UUID receiptUuid) {
     this.receiptUuid = receiptUuid;
     return this;
   }
@@ -232,7 +232,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery documentType(@javax.annotation.Nullable DocumentType documentType) {
+  public OriginalReceiptDelivery documentType(@javax.annotation.Nullable DocumentType documentType) {
     this.documentType = documentType;
     return this;
   }
@@ -258,7 +258,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery parentCheqiReceiptId(@javax.annotation.Nullable String parentCheqiReceiptId) {
+  public OriginalReceiptDelivery parentCheqiReceiptId(@javax.annotation.Nullable String parentCheqiReceiptId) {
     this.parentCheqiReceiptId = parentCheqiReceiptId;
     return this;
   }
@@ -283,7 +283,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery supplierPartyId(@javax.annotation.Nullable UUID supplierPartyId) {
+  public OriginalReceiptDelivery supplierPartyId(@javax.annotation.Nullable UUID supplierPartyId) {
     this.supplierPartyId = supplierPartyId;
     return this;
   }
@@ -309,7 +309,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery supplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
+  public OriginalReceiptDelivery supplierParty(@javax.annotation.Nullable ReceiptSupplierParty supplierParty) {
     this.supplierParty = supplierParty;
     return this;
   }
@@ -335,7 +335,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery storeId(@javax.annotation.Nullable UUID storeId) {
+  public OriginalReceiptDelivery storeId(@javax.annotation.Nullable UUID storeId) {
     this.storeId = storeId;
     return this;
   }
@@ -361,7 +361,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery store(@javax.annotation.Nullable StoreDTO store) {
+  public OriginalReceiptDelivery store(@javax.annotation.Nullable StoreDTO store) {
     this.store = store;
     return this;
   }
@@ -387,7 +387,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery publicKey(@javax.annotation.Nullable String publicKey) {
+  public OriginalReceiptDelivery publicKey(@javax.annotation.Nullable String publicKey) {
     this.publicKey = publicKey;
     return this;
   }
@@ -412,7 +412,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery recipientKeyAlgorithm(@javax.annotation.Nullable String recipientKeyAlgorithm) {
+  public OriginalReceiptDelivery recipientKeyAlgorithm(@javax.annotation.Nullable String recipientKeyAlgorithm) {
     this.recipientKeyAlgorithm = recipientKeyAlgorithm;
     return this;
   }
@@ -437,7 +437,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery envelope(@javax.annotation.Nullable ReceiptSourceEnvelope envelope) {
+  public OriginalReceiptDelivery envelope(@javax.annotation.Nullable ReceiptSourceEnvelope envelope) {
     this.envelope = envelope;
     return this;
   }
@@ -463,7 +463,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery enrollmentId(@javax.annotation.Nullable UUID enrollmentId) {
+  public OriginalReceiptDelivery enrollmentId(@javax.annotation.Nullable UUID enrollmentId) {
     this.enrollmentId = enrollmentId;
     return this;
   }
@@ -489,7 +489,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery customerRevision(@javax.annotation.Nullable Long customerRevision) {
+  public OriginalReceiptDelivery customerRevision(@javax.annotation.Nullable Long customerRevision) {
     this.customerRevision = customerRevision;
     return this;
   }
@@ -514,7 +514,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery createdAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
+  public OriginalReceiptDelivery createdAt(@javax.annotation.Nullable OffsetDateTime createdAt) {
     this.createdAt = createdAt;
     return this;
   }
@@ -540,7 +540,7 @@ public class SourceInboxDelivery {
   }
 
 
-  public SourceInboxDelivery expiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
+  public OriginalReceiptDelivery expiresAt(@javax.annotation.Nullable OffsetDateTime expiresAt) {
     this.expiresAt = expiresAt;
     return this;
   }
@@ -567,7 +567,7 @@ public class SourceInboxDelivery {
 
 
   /**
-   * Return true if this SourceInboxDelivery object is equal to o.
+   * Return true if this OriginalReceiptDelivery object is equal to o.
    */
   @Override
   public boolean equals(Object o) {
@@ -577,24 +577,24 @@ public class SourceInboxDelivery {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    SourceInboxDelivery sourceInboxDelivery = (SourceInboxDelivery) o;
-    return Objects.equals(this.deliveryId, sourceInboxDelivery.deliveryId) &&
-        Objects.equals(this.destinationId, sourceInboxDelivery.destinationId) &&
-        Objects.equals(this.cheqiReceiptId, sourceInboxDelivery.cheqiReceiptId) &&
-        Objects.equals(this.receiptUuid, sourceInboxDelivery.receiptUuid) &&
-        Objects.equals(this.documentType, sourceInboxDelivery.documentType) &&
-        Objects.equals(this.parentCheqiReceiptId, sourceInboxDelivery.parentCheqiReceiptId) &&
-        Objects.equals(this.supplierPartyId, sourceInboxDelivery.supplierPartyId) &&
-        Objects.equals(this.supplierParty, sourceInboxDelivery.supplierParty) &&
-        Objects.equals(this.storeId, sourceInboxDelivery.storeId) &&
-        Objects.equals(this.store, sourceInboxDelivery.store) &&
-        Objects.equals(this.publicKey, sourceInboxDelivery.publicKey) &&
-        Objects.equals(this.recipientKeyAlgorithm, sourceInboxDelivery.recipientKeyAlgorithm) &&
-        Objects.equals(this.envelope, sourceInboxDelivery.envelope) &&
-        Objects.equals(this.enrollmentId, sourceInboxDelivery.enrollmentId) &&
-        Objects.equals(this.customerRevision, sourceInboxDelivery.customerRevision) &&
-        Objects.equals(this.createdAt, sourceInboxDelivery.createdAt) &&
-        Objects.equals(this.expiresAt, sourceInboxDelivery.expiresAt);
+    OriginalReceiptDelivery originalReceiptDelivery = (OriginalReceiptDelivery) o;
+    return Objects.equals(this.deliveryId, originalReceiptDelivery.deliveryId) &&
+        Objects.equals(this.destinationId, originalReceiptDelivery.destinationId) &&
+        Objects.equals(this.cheqiReceiptId, originalReceiptDelivery.cheqiReceiptId) &&
+        Objects.equals(this.receiptUuid, originalReceiptDelivery.receiptUuid) &&
+        Objects.equals(this.documentType, originalReceiptDelivery.documentType) &&
+        Objects.equals(this.parentCheqiReceiptId, originalReceiptDelivery.parentCheqiReceiptId) &&
+        Objects.equals(this.supplierPartyId, originalReceiptDelivery.supplierPartyId) &&
+        Objects.equals(this.supplierParty, originalReceiptDelivery.supplierParty) &&
+        Objects.equals(this.storeId, originalReceiptDelivery.storeId) &&
+        Objects.equals(this.store, originalReceiptDelivery.store) &&
+        Objects.equals(this.publicKey, originalReceiptDelivery.publicKey) &&
+        Objects.equals(this.recipientKeyAlgorithm, originalReceiptDelivery.recipientKeyAlgorithm) &&
+        Objects.equals(this.envelope, originalReceiptDelivery.envelope) &&
+        Objects.equals(this.enrollmentId, originalReceiptDelivery.enrollmentId) &&
+        Objects.equals(this.customerRevision, originalReceiptDelivery.customerRevision) &&
+        Objects.equals(this.createdAt, originalReceiptDelivery.createdAt) &&
+        Objects.equals(this.expiresAt, originalReceiptDelivery.expiresAt);
   }
 
   @Override
@@ -605,7 +605,7 @@ public class SourceInboxDelivery {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class SourceInboxDelivery {\n");
+    sb.append("class OriginalReceiptDelivery {\n");
     sb.append("    deliveryId: ").append(toIndentedString(deliveryId)).append("\n");
     sb.append("    destinationId: ").append(toIndentedString(destinationId)).append("\n");
     sb.append("    cheqiReceiptId: ").append(toIndentedString(cheqiReceiptId)).append("\n");

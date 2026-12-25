@@ -32,20 +32,16 @@ import javax.validation.Valid;
  * PageableObject
  */
 @JsonPropertyOrder({
-  PageableObject.JSON_PROPERTY_UNPAGED,
   PageableObject.JSON_PROPERTY_PAGED,
   PageableObject.JSON_PROPERTY_PAGE_NUMBER,
   PageableObject.JSON_PROPERTY_PAGE_SIZE,
   PageableObject.JSON_PROPERTY_SORT,
+  PageableObject.JSON_PROPERTY_UNPAGED,
   PageableObject.JSON_PROPERTY_OFFSET
 })
 @com.fasterxml.jackson.annotation.JsonIgnoreProperties(ignoreUnknown = true)
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.12.0")
 public class PageableObject {
-  public static final String JSON_PROPERTY_UNPAGED = "unpaged";
-  @javax.annotation.Nullable
-  private Boolean unpaged;
-
   public static final String JSON_PROPERTY_PAGED = "paged";
   @javax.annotation.Nullable
   private Boolean paged;
@@ -62,37 +58,16 @@ public class PageableObject {
   @javax.annotation.Nullable
   private SortObject sort;
 
+  public static final String JSON_PROPERTY_UNPAGED = "unpaged";
+  @javax.annotation.Nullable
+  private Boolean unpaged;
+
   public static final String JSON_PROPERTY_OFFSET = "offset";
   @javax.annotation.Nullable
   private Long offset;
 
   public PageableObject() { 
   }
-
-  public PageableObject unpaged(@javax.annotation.Nullable Boolean unpaged) {
-    this.unpaged = unpaged;
-    return this;
-  }
-
-  /**
-   * Get unpaged
-   * @return unpaged
-   */
-  @javax.annotation.Nullable
-
-  @JsonProperty(JSON_PROPERTY_UNPAGED)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public Boolean getUnpaged() {
-    return unpaged;
-  }
-
-
-  @JsonProperty(JSON_PROPERTY_UNPAGED)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setUnpaged(@javax.annotation.Nullable Boolean unpaged) {
-    this.unpaged = unpaged;
-  }
-
 
   public PageableObject paged(@javax.annotation.Nullable Boolean paged) {
     this.paged = paged;
@@ -195,6 +170,31 @@ public class PageableObject {
   }
 
 
+  public PageableObject unpaged(@javax.annotation.Nullable Boolean unpaged) {
+    this.unpaged = unpaged;
+    return this;
+  }
+
+  /**
+   * Get unpaged
+   * @return unpaged
+   */
+  @javax.annotation.Nullable
+
+  @JsonProperty(JSON_PROPERTY_UNPAGED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public Boolean getUnpaged() {
+    return unpaged;
+  }
+
+
+  @JsonProperty(JSON_PROPERTY_UNPAGED)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setUnpaged(@javax.annotation.Nullable Boolean unpaged) {
+    this.unpaged = unpaged;
+  }
+
+
   public PageableObject offset(@javax.annotation.Nullable Long offset) {
     this.offset = offset;
     return this;
@@ -232,28 +232,28 @@ public class PageableObject {
       return false;
     }
     PageableObject pageableObject = (PageableObject) o;
-    return Objects.equals(this.unpaged, pageableObject.unpaged) &&
-        Objects.equals(this.paged, pageableObject.paged) &&
+    return Objects.equals(this.paged, pageableObject.paged) &&
         Objects.equals(this.pageNumber, pageableObject.pageNumber) &&
         Objects.equals(this.pageSize, pageableObject.pageSize) &&
         Objects.equals(this.sort, pageableObject.sort) &&
+        Objects.equals(this.unpaged, pageableObject.unpaged) &&
         Objects.equals(this.offset, pageableObject.offset);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(unpaged, paged, pageNumber, pageSize, sort, offset);
+    return Objects.hash(paged, pageNumber, pageSize, sort, unpaged, offset);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class PageableObject {\n");
-    sb.append("    unpaged: ").append(toIndentedString(unpaged)).append("\n");
     sb.append("    paged: ").append(toIndentedString(paged)).append("\n");
     sb.append("    pageNumber: ").append(toIndentedString(pageNumber)).append("\n");
     sb.append("    pageSize: ").append(toIndentedString(pageSize)).append("\n");
     sb.append("    sort: ").append(toIndentedString(sort)).append("\n");
+    sb.append("    unpaged: ").append(toIndentedString(unpaged)).append("\n");
     sb.append("    offset: ").append(toIndentedString(offset)).append("\n");
     sb.append("}");
     return sb.toString();
